@@ -69,7 +69,61 @@ Assume crossbow 1.6 APS (`unverified`), Arc CD shared across both Conduits, 1 of
 - **Kill-switch:** passing projectiles using up Conduit hits (see sweep).
 - Rapid Shot: −70% movement speed while firing. Pinpoint cuts the penalty by 20%.
 - Two damage bases (crossbow + thrown weapon) split gear and tree.
-- Still no main tree / defense numbers.
+- Physical max hit is the low point: 4,574 vs ~14,000 elemental (Redux, see below).
+
+## Redux pass — main tree + defense (2026-12-12)
+Saved: `Documents/Path of Building (PoE2)/Builds/P3 Storm Gunner.xml` (local, not in repo).
+Level 90. Ascendancy 8/8 as above. Main tree 107 used of Redux's 114. User ruling (Manifold) leaves 108, so 1 point is spare.
+Weapon set points 0/30 so far: not planned yet.
+
+**Main tree notables (Redux tree 1_0, text from node_info):**
+
+| Role | Notables |
+|---|---|
+| Damage | Specialised Shots, Heavy Ammunition, Careful Aim, Overwhelm, Singular Purpose, Prolonged Assault, Guts and Glory |
+| Penetration (should also hit Arc's lightning, `unverified` that Arc counts as an Attack) | Forces of Nature (attack pen 15%), Primal Sundering (pen 12%) |
+| Electrocute | Thunderstruck |
+| Defense | Effortless Grace, Backup Plan, Relentless, Saqawal's Hide, Saqawal's Talon, Afterimage, Catlike Agility, Sturdy Metal, Defiance, Knight of Izaro, Knight of Chitus |
+
+Skipped Careful Consideration. It is the top EHP pick in tree_suggest, but it gives −30% evasion when hit recently, which fights Backup Plan.
+
+**Placeholder gear:** mid rolls (range 0.6), ilvl 82, no uniques, no prices.
+- Armour/Evasion body, helmet, gloves and boots carry all 3 elemental resistances, life and A/E%.
+- Rings and amulet carry life, chaos resistance, Str and Dex.
+- Ring 1 has 7.5% physical leech.
+- Resistances end up at 75/75/75 and chaos 75.
+
+**Defense numbers (Redux):**
+
+| Stat | Value |
+|---|---|
+| Life | 3,829 |
+| Armour / Evasion | 8,913 / 9,023 |
+| Evade chance | 49% |
+| Deflect chance | 28% |
+| Physical damage reduction | 48% |
+| Max hit taken: physical | 4,574 |
+| Max hit taken: fire / cold / lightning | 14,182 |
+| Max hit taken: chaos | 15,316 |
+| Total EHP | 31,663 |
+| Life regen | 61.7/s |
+| Movement speed mod | 1.33 |
+
+Read: the elemental side is solid. The physical one-shot is the risk.
+Fixes, in order:
+1. Phys taken as elemental, if a 1.0 source exists (`unverified`).
+2. More life %.
+3. Endurance charges, which Redux config leaves off.
+
+**DPS (Redux): 175,604 CombinedDPS. Do not trust it.**
+- It uses the pre-1.0 Rapid Shot gem (overheat, old numbers).
+- Supports chosen by Redux DPS sort: Fresh Clip II, Rapid Attacks II, Elemental Armament II, Deliberation, Hit and Run.
+- Hit and Run alone adds +70k, and that is conditional. Fresh Clip II's +22k uses reload math that may change in 1.0.
+- The figure has **no Arc damage at all** (no granted skills in Redux).
+- So the number is useless for comparing builds. The hand math above (~8,500% per 4.1 s) is still the comparison metric.
+- Re-run once Redux has the 1.0 gems.
+
+**Still open:** charms (2 empty slots), spirit (100 unused: Combat Frenzy or a herald), weapon set points, thrown weapon set 2.
 
 ## Launch checklist
 1. Projectiles through the Conduit: do they use its 10 hits?
