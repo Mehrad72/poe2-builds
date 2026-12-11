@@ -1,0 +1,79 @@
+# Storm Gunner (P3, range hybrid)
+Status: idea
+Core loop: throw a melee weapon (set 2) to make a Brinerot Conduit between you and the target → Rapid Shot from the crossbow (set 1) streams bolts through it → every pass triggers a Brinerot Arc, held at the 0.15 s cooldown cap → Storm Lord turns Arc lightning into Electrocute.
+
+Why it exists: see `notes/weapon-sweep.md`. Arc damage is capped by its cooldown; Rapid Shot is the only skill found that keeps Arcs at the cap all the time, and it does so from range.
+All numbers L20, poe2db / vaal.tools datamine 2026-12-12. Game not live.
+
+## Ascendancy (8 pts) — order
+| Lab | Points | Take | Why |
+|---|---|---|---|
+| 1 | 2 | Attack Speed → **Lessons in War: Brinerot** | Conduit. Projectiles passing through trigger Arcs. No notable needed for that. |
+| 2 | 2 | **The Storm Lord**, **Deadly Current** | Arc lightning builds Electrocute → Shocked + cannot act. DC: Arc chains +1, 2 Conduits (coverage; may not double Arc rate, see sweep). |
+| 3 | 2 | Passive Points → **Manifold Master** | Pinpoint on the crossbow set. 3rd set. |
+| 4 | 2 | Armour and Evasion → **Formative Years: Pit Fighter** | Defense: Blood of the Arena leech. Rapid Shot keeps 40% phys → Blood Loss. |
+Skipped: **Lightning Strikes** (no Strikes in this build). **Tsoatha's Blessing**: take it instead of Pit Fighter only if the thrown weapon has big flat lightning — then 30% of it is added to **every** Rapid Shot bolt.
+
+## Weapon sets
+| Set | Weapon | Mastery | Job |
+|---|---|---|---|
+| 1 | **Crossbow** | **Pinpoint** — 20% more Ignite duration, 20% increased Cooldown Recovery, 20% less move speed penalty while using skills | Rapid Shot. CDR → Conduit CD 6 s → 5 s. Rapid Shot has −70% move speed while firing (poe2db). |
+| 2 | Thrown weapon: any non-Talisman melee martial weapon, high base phys | any — `unverified whether set 2's mastery is ever active` | Only thrown. Arc damage = this weapon's damage (100% phys → lightning). |
+| 3 | free | **Consideration** (10% increased Spirit, +15% Block) if masteries work off-set; else a backup weapon | — |
+
+## Skill bar + supports (5 sockets assumed)
+### Rapid Shot (set 1, crossbow) — main
+T5 (char level 14) · 550% attack speed · 94% per bolt · 100 bolts per clip · 60% phys → fire · heat for other skills · "can be used instantly in any set" · 1.0: 20% more attack speed, no overheat (poe2db version history).
+GGG rec: Fire Attunement, Rapid Attacks I, Multishot I/II, Elemental Armament II, Fresh Clip, Immolate, Mobility, Gambleshot, Inferno, Nimble Reload, Rapid Clip, Pierce III, Measured Ammo Conservation, Stoicism II.
+Pick: **Multishot II, Rapid Attacks I, Elemental Armament II, Fresh Clip, Inferno** (fire + ignite pairs with Pinpoint). Support texts not pulled yet: `unverified`.
+
+### Conduit of the Stormy Seas (set 2) — the engine
+Supports carry to the Arcs (poe2db "Supported By"). **Elemental Penetration** (30%), **Prolonged Electrocution** (Jolt stacks, more lightning taken), Chain I/II for maps, 2 open.
+
+### Spirit
+Blood of the Arena (cost unknown). Rest open: candidates Herald of Thunder (crossbow list on poe2db), War Banner. Pick at launch.
+
+## Gameplay loop
+**Boss:** swap to set 2 → throw Conduit **between you and the boss** (so bolts must pass through) → set 1 → hold Rapid Shot. Recast Conduit on CD (5 s with Pinpoint) or when the fight moves.
+**Maps:** Conduit lasts 30 s: throw it into the next room, stream bolts through. Arcs chain 5 (6 with DC) through packs.
+
+## Leveling
+### Path A: Act 1 → endgame
+1. Acts 1-2: crossbow T1 skills (Armour Piercing Rounds, Fragmentation Rounds, Permafrost Bolts, Explosive Grenade). Rapid Shot at char level 14.
+2. Lab 1 → Brinerot: Conduit online. Lab 2 → Storm Lord + DC.
+3. Lab 3 → Manifold (Pinpoint). Lab 4 → Pit Fighter.
+### Path B: Act 4 → endgame
+Respec to crossbow set 1 (Rapid Shot) + thrown weapon set 2 (Conduit). Labs in the order above.
+
+## Crucial gear
+- **Crossbow** (set 1) and a **high-phys melee weapon** to throw (set 2). That's it.
+
+## Hand math — base gem %, no supports, single target, per 4.1 s (same window as P1)
+Assume crossbow 1.6 APS (`unverified`), Arc CD shared across both Conduits, 1 of 5 Arc projectiles hits the boss.
+| Piece | Math | % |
+|---|---|---|
+| Arcs at cap | 4.1 s / 0.15 s = 27 Arcs × 187% | 5,113 (thrown-weapon base) |
+| Rapid Shot | 1.6 × 5.5 = 8.8 bolts/s × 94% × 4.1 s | 3,391 (crossbow base) |
+| **Total** | | **~8,500** |
+| If passing projectiles use Conduit durability (10 hits, 2 Conduits, 5 s CD) | 20 Arcs per 5 s → ~16 per 4.1 s × 187% + 3,391 | **~6,460** |
+
+| Build | per 4.1 s | Uptime |
+|---|---|---|
+| **P3 Storm Gunner** | ~8,500 | constant, ranged |
+| P1 Storm Eviscerate (shared Arc CD, + Combat Frenzy) | ~7,300 | burst every 4.1 s, melee |
+| P2 Blood Eviscerate | ~7,000 | burst, melee |
+| Fubgun Concussive Trap | 5,900 (9,400 with Darkness) | burst |
+| Cyclone (creators) | 56% per hit | — |
+
+## Weak spots
+- **Kill-switch:** passing projectiles using up Conduit hits (see sweep).
+- Rapid Shot: −70% movement speed while firing. Pinpoint cuts the penalty by 20%.
+- Two damage bases (crossbow + thrown weapon) split gear and tree.
+- Still no main tree / defense numbers.
+
+## Launch checklist
+1. Projectiles through the Conduit: do they use its 10 hits?
+2. Arc CD shared between 2 Conduits or separate?
+3. How many Arc projectiles hit one boss?
+4. Does the Conduit stay "between" you and a moving boss, or do you need to recast a lot?
+5. Masteries: active only on their own set?

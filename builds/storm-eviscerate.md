@@ -91,6 +91,8 @@ At Act 4 you should be past char level 41 (not sure: check). Respec straight to:
 - **+max Frenzy Charges** (tree or gear): Rending Dash gives 3 on uniques; extra Frenzy from Combat Frenzy is wasted at cap. `unverified: default max Frenzy in 1.0`.
 
 ## Hand math vs benchmarks — base gem %, no supports, single target, per 4.1 s cycle
+**Correction (weapon sweep, `notes/weapon-sweep.md`):** a skill cooldown is normally per skill. If the 0.15 s Arc CD is shared, the 2nd Conduit does not double Arcs → realistic P1 ≈ 6,509 + 782 (Combat Frenzy) ≈ **7,300%**. The "2 Conduits" rows below are best case only. See `builds/storm-gunner.md` (P3) for a build that keeps Arcs at the cap.
+
 **Correction:** my earlier quick total (~10,300%) counted a 374% Blade Conduit nova on Charged Slash. That is a different skill. Wrong. Fixed below.
 
 Assumptions (all `unverified`): each Strike inside the radius triggers Arc, capped by its 0.15 s CD; 1 of 5 Arc projectiles hits a lone boss; weapon ≈ 1.3 APS.
