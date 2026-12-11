@@ -81,9 +81,11 @@ Weapon link is from the node icon only. No node text requires that weapon to be 
 - Karui Artefacts: +200 to maximum Life. Attacks gain added Physical damage equal to 15% of their Life Cost. Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds.
 
 ## Open questions
-- [ ] Total ascendancy points (assume 8)
-- [ ] Text of the 6 granted skills (Forge, Tempest, Conduit, Blades, Blood, Sand)
+- [x] Total ascendancy points: **8** (Redux `ascMax: 8`, 2026-12-11)
+- [ ] Text of the 6 granted skills (Forge, Tempest, Conduit, Blades, Blood, Sand) — not on poe2db / patch notes / Redux yet. See `granted-skills.md`.
 - [ ] What Warband and Traditions of Combat reveal in game
-- [ ] Can you take element notables from a branch you didn't pick in Lessons in War?
-- [ ] Do Weapon Masteries need that weapon equipped?
-- [ ] Manifold Master: are masteries free picks, or do they still cost points?
+- [~] Can you take element notables from a branch you didn't pick? — **No** per poe2wiki ("Taking one will lock you out of the other passives"). Wiki, not in-game: confirm.
+- [ ] Do Weapon Masteries need that weapon equipped? — node text doesn't say so. Mastery lines copy weapon implicits (see `creator-claims.md` #15).
+- [~] Manifold Master: masteries free? — **Yes**, one free per weapon set per poe2wiki.
+- [~] Manifold Master weapon set points: **user ruling 2026-12-11** (game not out yet; verify at launch) — converts 6 regular passive points into weapon set points → 30 per set, **all 3 sets**, main tree −6. **Redux does not subtract the 6 from the main tree** and only tracks sets 1 and 2: with Manifold allocated, Redux main tree budget is 6 too high. Correct by hand.
+- [x] Path: Defensive Styles and Traditions of Combat both route **through Formative Years** (Redux `node_path_cost`). Both = 6 points.

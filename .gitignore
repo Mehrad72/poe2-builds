@@ -8,8 +8,14 @@ CLAUDE.local.md
 *.pem
 *.key
 
-# PoB / Redux scratch exports
+# Third-party content: creator video transcripts are not ours to publish.
+# Our extracted claims table (notes/creator-claims.md) stays public.
+notes/creators/
+
+# PoB / Redux local build files and scratch exports
 *.tmp
+*.xml
+*.build
 
 # OS / editor junk
 Thumbs.db

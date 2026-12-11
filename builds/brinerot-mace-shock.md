@@ -1,5 +1,5 @@
 # Brinerot Mace Shock
-Status: idea
+Status: dead — superseded 2026-12-12 by builds/storm-eviscerate.md (P1) and builds/blood-eviscerate.md (P2). Kept as the brainstorm record.
 Core loop: Mace Strikes inside two Conduits → each Strike triggers Brinerot Arc → lightning builds Electrocute → Electrocuted targets are Shocked. Ruin gives Strikes splash.
 
 Ascendancy (8 pts, assumed):

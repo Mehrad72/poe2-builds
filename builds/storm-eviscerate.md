@@ -1,0 +1,139 @@
+# Storm Eviscerate (P1, max damage)
+Status: idea
+Core loop: get Frenzy → Eviscerate teleport-strikes inside 2 Brinerot Conduits → every Strike triggers Brinerot Arcs → Storm Lord turns Arc lightning into Electrocute → Electrocute feeds Combat Frenzy → more Frenzy → more Eviscerate.
+
+All skill numbers are L20, datamine (poe2db / vaal.tools, pulled 2026-12-12) unless noted. Game is not live: every number is `datamine-only` until in-game text.
+Support text: poe2db support pages, 2026-12-12. "GGG rec" = listed under the skill's "Recommended Support Gems" on poe2db.
+
+## Ascendancy (8 pts) — order
+| Lab | Points | Take | Why |
+|---|---|---|---|
+| 1 | 2 | Attack Speed → **Lessons in War: Brinerot** | Conduit of the Stormy Seas. Arcs from projectiles passing the Conduit (Charged Slash). |
+| 2 | 2 | **Lightning Strikes**, **The Storm Lord** | Strikes in the Conduit radius trigger Arc. Arc lightning builds Electrocute; Electrocuted = Shocked. |
+| 3 | 2 | Passive Points → **Manifold Master** | 3rd weapon set, free mastery per set, 20% less attr req, user ruling: 30 pts per set. |
+| 4 | 2 | **Deadly Current**, **Tsoatha's Blessing** | 2 Conduits + Arc chains +1. Tsoatha last: only worth it if the thrown weapon has flat lightning (see gear). |
+
+Source: `notes/master-at-arms-nodes.md` (costs from Redux `node_path_cost`), element lock per poe2wiki.
+Rejected: Formative Years branch (no points left). Blood of the Arena is P2.
+
+## Weapon sets
+| Set | Weapon | Mastery | Job |
+|---|---|---|---|
+| 1 | 2H sword (main) | **Ruin** — Strikes deal Splash, 1 Glory per kill, Warcries Empower +1 Attack | Eviscerate, Charged Slash, Rending Dash. Splash = clear. |
+| 2 | Thrown weapon: any non-Talisman melee martial weapon, high base damage | **Bombardment** — Projectiles 50% additional chance to Chain `unverified: does it apply to Arcs?` | Cast Conduit from here, swap back to set 1. Arcs are "triggerable in any set" (poe2db). |
+| 3 | 2nd 2H sword (boss copy) | **Conviction** — Phys Hits Lucky, 20% Blood Loss leech on kill, Final Strikes twice | Optional boss set. Swap to it before Eviscerate on bosses. `unverified: mastery only active on its own set` (creator-claims #13). |
+
+Why throw from set 2: Conduit "Cannot Attack with thrown weapon until recalled" (granted-skills §1). Throw the set 2 weapon, keep the set 1 sword.
+
+## Skill bar + supports (5 support sockets: Redux `baseSupportSockets: 5`, pre-1.0 data, check in game)
+
+### Eviscerate — boss + pack nuke (set 1)
+265%, Strike, 3 Strikes per Frenzy consumed at 480% more attack speed, +5% more per previous Strike, kills add Strikes (+1/+2/+3), requires 1 Frenzy, cannot gain Frenzy during use. Gem tier 11, char level 41 (poe2db).
+| Support | Text (poe2db) | Why |
+|---|---|---|
+| Brutality II (I early) | Gain 30% (I: 25%) of Damage as Extra Phys, 50% less Elemental | Eviscerate is pure phys. GGG rec. Halves Tsoatha's added lightning on this skill: fine. |
+| Close Combat II (I early) | I: 20% more Attack Damage within 1 m, down to 0 at 3.5 m | Eviscerate teleports to the target → always close. GGG rec. |
+| Heightened Charges | 25% chance benefits of consuming Charges are doubled | Doubled = 6 Strikes from 1 Frenzy. GGG rec. |
+| Perpetual Charge | 25% chance to not remove Charges but still count as consumed | Free re-cast. GGG rec. |
+| Heft | 30% more max Phys Hit damage | Boss. GGG rec. Swap → **Dismember II** for maps (Flesh Chunks 168% on kill, +2/+3 chunks vs rare/unique). |
+Other GGG rec: Vampirism (Vampiric Boost every 6 s), Sharpened Blades (Honed Edge: +10% gained as phys per stack, max 3, on Dismember), Culling Strike, Rapid Attacks II.
+
+### Conduit of the Stormy Seas — granted (set 2)
+CD 6 s · Conduit hit 10× · 30 s · Living Bolt 40% · **Brinerot Arc 187%, 5 projectiles, chains 5, CD 0.15 s** · damage dealt by the thrown weapon. Supports apply to Living Conduit / Bolt / Arc too (poe2db "Supported By" lists all 4).
+| Support | Text | Why |
+|---|---|---|
+| Elemental Penetration | Penetrate 30% Elemental Res | Arcs are 100% lightning. (Lightning Pen was merged into this in 1.0.) |
+| Prolonged Electrocution | 25% more Electrocution duration; Electrocuted targets gain 1 Jolt/s up to 6; Jolts persist after | Storm Lord makes Arc hits build Electrocute. Jolt = more lightning taken. `unverified: Jolt magnitude not shown` |
+| Chain I/II | more Chains | Maps only. Useless on a lone boss. |
+| 2 open | — | Fill at launch: any "more lightning / more attack damage" support that lists Brinerot Arc. |
+
+### Charged Slash — filler, clear, Arc feeder (set 1)
+203%, Strike, 75% phys → lightning, projectiles 187% chain 3, 325% more Shock chance. T1 (vaal.tools).
+GGG rec: Lightning Attunement, Chain I/II, Innervate, Elemental Armament II, Living Lightning I/II, Magnified Area II, Fork, Static Shocks, Rapid Attacks II, Close Combat II, Rage III, Culling Strike II.
+Pick: **Chain II, Innervate, Static Shocks, Rapid Attacks II, Living Lightning II**. No Brutality here (75% conversion).
+Static Shocks now also works on Electrocute (patch notes, support section). Innervate: lightning buff on Shock/Electrocute kills (granted-skills §3; patch notes say it needs Killing Blows). Storm Lord feeds both.
+
+### Rending Dash — Frenzy battery (set 1)
+CD 4.1 s · 217% · consumes target's Blood Loss · grants Frenzy 1 / 2 / 3 (normal-magic / rare / unique).
+GGG rec: Magnified Area I, Opening Move, Dismember I, Momentum, Second Wind I-III, Sharpened Blades, Close Combat I, Cooldown Recovery I/II, Dismember II, Rapid Attacks II, Life Leech III, Charge Profusion II.
+Pick: **Charge Profusion II, Second Wind (more uses), Cooldown Recovery II, Close Combat I, Dismember I**.
+Charge Profusion I text: 30% chance to grant an additional Charge (II not pulled).
+
+### Combat Frenzy — 30 Spirit (persistent)
+Frenzy Charge when you Freeze, **Electrocute** or Pin, max once per 6.1 s at L20 (poe2db). Storm Lord → Arc lightning builds Electrocute → free Frenzy.
+Supports (GGG rec): **Charge Profusion I/II**, Vitality I/II.
+
+### Intimidate — warcry, optional boss opener
+CD 8 s, empowers 1 attack per 10 enemy Power (max 50), empowered attacks Trigger 145% shockwave. Ruin: Warcries Empower an additional Attack.
+
+### Spirit (expected 100 from quests, Redux limits)
+Combat Frenzy 30. 70 open — decide at launch (Herald / meta gem). Not solved yet.
+
+## Gameplay loop
+**Boss (every ~4.1 s):** set 2 → Conduit on the boss (2 Conduits with Deadly Current) → set 1 → Rending Dash (3 Frenzy on unique) → [Intimidate] → Eviscerate (9 Strikes, each Strike in the Conduit radius triggers Arc) → Charged Slash until Dash is back. Recast Conduit every 6 s or when hit 10 times.
+**Maps:** Charged Slash to open (projectiles through Conduit = Arcs, Ruin splash) → Rending Dash into a rare → Eviscerate chains through the pack (each kill adds Strikes, Dismember II chunks) → repeat. Conduit lasts 30 s: drop it in big rooms only.
+
+## Leveling paths
+### Path A: Act 1 → endgame
+1. **Acts 1-2 (no ascendancy):** Charged Slash (T1) main. Engage (T1) for Frenzy practice: consumes Parried → 1-3 Frenzy. Supports: Chain I, Innervate, Rapid Attacks I on Charged Slash.
+2. **Lab 1 → Brinerot:** Conduit on bosses, Charged Slash projectiles through it trigger Arcs.
+3. **Rending Dash at T5 gem.** Frenzy battery from here.
+4. **Lab 2 → Lightning Strikes + Storm Lord.** Strikes in Conduit radius trigger Arcs. Combat Frenzy at char level 26 (T8, needs 48 Dex).
+5. **Char level 41 → Eviscerate.** Full loop online.
+6. **Lab 3 → Manifold (Ruin / Bombardment).** Lab 4 → Deadly Current + Tsoatha.
+
+### Path B: Act 4 → endgame (wing acts 1-3, then respec)
+At Act 4 you should be past char level 41 (not sure: check). Respec straight to: set 1 sword with Eviscerate + Charged Slash + Rending Dash, set 2 thrown weapon with Conduit, Combat Frenzy. Labs in the order above.
+
+## Crucial gear (only what the build needs)
+- **2 big-base 2H swords** (set 1 + set 2/3). Thrown weapon's damage = Arc damage. Arc converts 100% phys → lightning, so a high-phys weapon works.
+- **Thrown weapon flat lightning** only matters for Tsoatha (30% of thrown weapon's *lightning* damage added to your attacks). Pure-phys thrown weapon → Tsoatha does nothing → skip it.
+- **+max Frenzy Charges** (tree or gear): Rending Dash gives 3 on uniques; extra Frenzy from Combat Frenzy is wasted at cap. `unverified: default max Frenzy in 1.0`.
+
+## Hand math vs benchmarks — base gem %, no supports, single target, per 4.1 s cycle
+**Correction:** my earlier quick total (~10,300%) counted a 374% Blade Conduit nova on Charged Slash. That is a different skill. Wrong. Fixed below.
+
+Assumptions (all `unverified`): each Strike inside the radius triggers Arc, capped by its 0.15 s CD; 1 of 5 Arc projectiles hits a lone boss; weapon ≈ 1.3 APS.
+| Piece | Math | % |
+|---|---|---|
+| Eviscerate, 3 Frenzy | 9 Strikes × 265% × (1 + 0.05 × avg 4 prior) = 265 × (9 + 0.05 × 36) | 2,862 |
+| Arcs during Eviscerate | 1.3 × 1.4 × 5.8 ≈ 10.6 Strikes/s → 0.09 s each → CD 0.15 s caps it at ~6 Arcs × 187% | 1,122 |
+| Charged Slash, ~2.7 s left | 1.3 × 1.15 ≈ 1.5/s → 4 uses × (203% + 187% one projectile) | 1,560 |
+| Arcs from Charged Slash | 4 × 187% | 748 |
+| Rending Dash | 1 × 217% | 217 |
+| **Total, 1 Conduit** | | **6,509** |
+| Deadly Current, 2 Conduits both trigger | + 1,122 + 748 | **8,379** |
+| + Combat Frenzy (+1 Frenzy per 6.1 s ≈ +2 Strikes per cycle → 11 Strikes = 265 × 13.75 = 3,644) | + 782 | **9,161** |
+
+Caveat: Arc % is of the **thrown weapon's** damage, Eviscerate % is of the sword's. Same base only if both weapons match.
+
+| Benchmark | Number | Source | P1 vs it |
+|---|---|---|---|
+| Fubgun Concussive Trap, verified | ~5,900% burst (4 Freeze consumes × 1,471%) | poe2db numbers (Concussive 254% + Icy Blast 1,217%) | Beats it every 4.1 s, even with 1 Conduit. |
+| Fubgun with 30 Darkness | ~9,400% burst | same + 60% more | 1 Conduit: no. 2 Conduits + Combat Frenzy: about even. With supports P1 pulls ahead (below). |
+| Creator Cyclone (P4wnyhof) | 56% per hit (vaal.tools, nerfed from 78%) | vaal.tools | No contest on single target. Cyclone wins on lazy clear. |
+
+Supports on Eviscerate alone (expected value): × 1.3 Brutality II × 1.2 Close Combat × ~1.2 Heft (1:2 dmg range, max +30% → mean 1.5 → 1.8) × 1.25 Heightened Charges = **× 2.34** → 2,862 → ~6,700% from Eviscerate alone. Fubgun's numbers above have no supports either, so compare base to base.
+
+## Weak spots
+- **Defense:** zero defensive ascendancy. Electrocute lockdown is the defense (target cannot act, 5 s, poe2db /Electrocution) — bosses likely resist or have a buildup cap. `unverified`
+- **Setup tax:** Conduit is a set swap + throw every 6-30 s.
+- **Frenzy-gated:** no Frenzy = no Eviscerate. Rending Dash 4.1 s CD is the clock.
+- **Mana:** Eviscerate 85 mana per use + support cost multipliers (Heightened 115%, Perpetual 130%, Brutality 120%).
+
+## Redux numbers
+None useful. Redux gem data is pre-1.0: no Eviscerate, Charged Slash, Rending Dash, Conduit. Tree only. PoB also skips all choose-one notables.
+
+## Launch checklist (kill-switches first)
+1. **Lightning Strikes: does each Eviscerate Strike count as "use a Strike"?** If only once per use, Arcs during Eviscerate drop to 1 → total −935% (−1,870% with 2 Conduits).
+2. **Deadly Current: do both Conduits trigger on one Strike?** If not, use the 1-Conduit row.
+3. **Eviscerate teleport:** does it stay inside the Conduit radius? Does it waste Strikes hitting the Conduit (it is hittable 10×)?
+4. **Arc projectiles on a lone boss:** how many of 5 hit?
+5. Max Frenzy Charges at base.
+6. Storm Lord Electrocute buildup on bosses → Combat Frenzy uptime.
+7. Bombardment mastery: applies to Arcs while in set 1?
+8. Support sockets per gem in 1.0 (5 assumed).
+
+## Open questions
+- Spirit: 70 unspent.
+- Main tree: not planned yet. Targets: 2H sword damage, +Frenzy, Electrocute buildup, life + armour/evasion. Do in Redux at launch.
