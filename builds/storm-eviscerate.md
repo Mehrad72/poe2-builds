@@ -67,7 +67,13 @@ Supports (GGG rec): **Charge Profusion I/II**, Vitality I/II.
 CD 8 s, empowers 1 attack per 10 enemy Power (max 50), empowered attacks Trigger 145% shockwave. Ruin: Warcries Empower an additional Attack.
 
 ### Spirit (expected 100 from quests, Redux limits)
-Combat Frenzy 30. 70 open — decide at launch (Herald / meta gem). Not solved yet.
+90 of 100 (Redux, 2026-12-12):
+
+| Skill | Spirit | Why |
+|---|---|---|
+| Combat Frenzy | 30 | Electrocute gives Frenzy. |
+| Herald of Thunder | 30 (poe2db) | Killing a Shocked enemy with an attack makes your next 2-3 attack hits release bolts. Arcs shock. |
+| Herald of Ash | 30 (Redux, pre-1.0 data) | Overkill → ignite explosion: pack clear. Swap it for Intimidate support or a meta gem if something better shows up. |
 
 ## Gameplay loop
 **Boss (every ~4.1 s):** set 2 → Conduit on the boss (2 Conduits with Deadly Current) → set 1 → Rending Dash (3 Frenzy on unique) → [Intimidate] → Eviscerate (9 Strikes, each Strike in the Conduit radius triggers Arc) → Charged Slash until Dash is back. Recast Conduit every 6 s or when hit 10 times.
@@ -123,8 +129,55 @@ Supports on Eviscerate alone (expected value): × 1.3 Brutality II × 1.2 Close 
 - **Frenzy-gated:** no Frenzy = no Eviscerate. Rending Dash 4.1 s CD is the clock.
 - **Mana:** Eviscerate 85 mana per use + support cost multipliers (Heightened 115%, Perpetual 130%, Brutality 120%).
 
-## Redux numbers
-None useful. Redux gem data is pre-1.0: no Eviscerate, Charged Slash, Rending Dash, Conduit. Tree only. PoB also skips all choose-one notables.
+## Redux numbers — defense pass (2026-12-12)
+Saved: `Documents/Path of Building (PoE2)/Builds/P1 Storm Eviscerate.xml` (local).
+Built from the P3 file:
+- Same defense core and placeholder gear (mid rolls, no uniques, no prices).
+- Ascendancy changed to the P1 path above.
+- Crossbow notables swapped for melee ones.
+- Weapon: 2H sword placeholder.
+- Main tree 108 (user ruling: 114 − 6).
+
+DPS is **not measurable**: Redux still has no Eviscerate, Charged Slash, Rending Dash or Conduit. Hand math above stays the metric.
+
+**Main tree notables:**
+
+| Role | Notables |
+|---|---|
+| Damage | Overwhelm, Singular Purpose (2H), Armed to the Teeth, Brutal (melee), Guts and Glory, Prolonged Assault, Heavy Ammunition (projectile: Arc + Charged Slash) |
+| Penetration (also for Arc) | Forces of Nature, Primal Sundering |
+| Electrocute | Thunderstruck |
+| Defense | Effortless Grace, Backup Plan, Relentless, Saqawal's Hide, Saqawal's Talon, Afterimage, Catlike Agility, Sturdy Metal, Defiance, Knight of Izaro |
+
+**Defense numbers (Redux):**
+
+| Stat | Value |
+|---|---|
+| Life | 3,932 |
+| Armour / Evasion | 8,913 / 8,730 |
+| Evade chance | 48% |
+| Deflect chance | 21% |
+| Physical damage reduction | 48% |
+| Max hit: physical | **4,680** |
+| Max hit: fire / cold / lightning | 14,550 |
+| Max hit: chaos | 15,728 |
+| Total EHP | 30,910 |
+
+**Read:** same profile as P3. Melee stands in boss slams, so the low physical max hit hurts P1 more than it hurts P3.
+
+**Weapon set plan (Redux can't allocate weapon set points, so this is a list for in-game).** Set 1 (sword, live set), 30 points:
+
+| Pts | Notable | Text (Redux node_info) |
+|---|---|---|
+| 2 | Smash | 20% melee dmg, 40% more vs Heavy Stunned (Heft/stun synergy) |
+| 3 | Heavy Weaponry | 15% melee dmg, +15 Str |
+| 3 | Flash Storm | 30% shock chance, 15% lightning pen (Arc) |
+| 5 | Lightning Rod | 30% chance lightning hits are Lucky (Arc) |
+| 11 | Electrocution | Electrocuted enemies take 20% increased damage |
+| 4 | Precision Salvo | 6% attack speed, 12% accuracy |
+| 2 | leftover small nodes | — |
+
+Set 2 (thrown weapon) gets the same lightning nodes (Flash Storm, Lightning Rod, Electrocution). That covers Arc whichever set's passives the game reads: set at throw time, or set while Arcs fire (`unverified`). Spend the rest on life / armour. Set 3 (boss sword, Conviction) copies set 1.
 
 ## Launch checklist (kill-switches first)
 1. **Lightning Strikes: does each Eviscerate Strike count as "use a Strike"?** If only once per use, Arcs during Eviscerate drop to 1 → total −935% (−1,870% with 2 Conduits).
@@ -137,5 +190,6 @@ None useful. Redux gem data is pre-1.0: no Eviscerate, Charged Slash, Rending Da
 8. Support sockets per gem in 1.0 (5 assumed).
 
 ## Open questions
-- Spirit: 70 unspent.
-- Main tree: not planned yet. Targets: 2H sword damage, +Frenzy, Electrocute buildup, life + armour/evasion. Do in Redux at launch.
+- Physical max hit 4,680: find phys-as-elemental or more life % in 1.0 gear/tree.
+- +max Frenzy Charges node: not in the tree yet. Check in game.
+- Which weapon set's passives Arc uses (set 2 throw or set 1 live).

@@ -123,7 +123,44 @@ Fixes, in order:
 - So the number is useless for comparing builds. The hand math above (~8,500% per 4.1 s) is still the comparison metric.
 - Re-run once Redux has the 1.0 gems.
 
-**Still open:** charms (2 empty slots), spirit (100 unused: Combat Frenzy or a herald), weapon set points, thrown weapon set 2.
+### Spirit: 90 of 100 (Redux, requirements met)
+
+| Skill | Spirit | Why |
+|---|---|---|
+| Herald of Thunder | 30 (poe2db) | Killing a Shocked enemy with an attack makes the next 2-3 attack hits release bolts. Arcs shock, and Rapid Shot fires many hits. |
+| Combat Frenzy | 30 | Frenzy on Electrocute (Storm Lord). |
+| Herald of Ash | 30 (Redux, pre-1.0 data) | Rapid Shot is part fire. Overkill → ignite: pack clear. |
+
+Redux DPS does not move with these: the herald effects are conditional and Frenzy charges are off in config.
+
+### Weapon set plan (in-game list)
+Redux cannot allocate weapon set points. Every try lands in the main tree.
+
+Method:
+1. Test each node in the main tree.
+2. Read the DPS delta (pre-1.0 gem, so relative only).
+3. Roll back.
+
+**Set 1 (crossbow, the set you live in), 30 points:**
+
+| Pts | Notable | Text (Redux node_info) | Redux delta |
+|---|---|---|---|
+| 3 | Flash Storm | 30% shock chance, 15% lightning pen | +19.7k (also feeds Arc) |
+| 3 | Exposed to the Inferno | 18% fire pen | +23.6k (Rapid Shot fire part) |
+| 4 | Precision Salvo | 6% attack speed, 12% accuracy | +13.4k |
+| 5 | Lightning Rod | 30% chance lightning hits are Lucky | +5.4k (Arc not counted) |
+| 11 | Electrocution | Electrocuted enemies take 20% increased damage | not scored (needs Electrocute on) |
+| 4 | Short Shot | 20% projectile dmg, −10% projectile speed | +7.7k |
+
+Precision Salvo and Lightning Rod were not stacked in Redux (the point cap blocked it), so their deltas are single-node scores from tree_suggest.
+
+**Set 2 (thrown weapon):** you sit in it only for the throw.
+- Take Flash Storm, Lightning Rod and Electrocution here too. That covers Arc whether it reads set 2's passives (throw time) or set 1's (fire time). `unverified`
+- Spend the rest on life / armour.
+
+**Set 3 (Manifold, Consideration):** copy set 1 for now.
+
+**Still open:** charms (2 empty), thrown weapon base, which set's passives Arc uses.
 
 ## Launch checklist
 1. Projectiles through the Conduit: do they use its 10 hits?
