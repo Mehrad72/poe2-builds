@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stag Stampede test sheet</title>
+<meta name="claude:search" content="A one-page sheet for a Path of Exile 2 Duelist Master at Arms spear build called Stag Stampede, built on Primal Strikes and a lightning Conduit. It shows the damage verdict as bars, the combo step by step, the gear, gem and tree setup, and an in-game test checklist with yes/no/unsure buttons, notes and a copy-results button. Dark stormy look with green spirit accents, like a game cheat sheet or field test card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1b21;--deep:#06131a;--panel:#11303a;--line:#1f4652;--ink:#e7eff1;--dim:#9db6bd;--bolt:#f4ec7a;--sea:#3fb8a9;--wild:#8fd46a;--warn:#ff8a6b}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.band.alt{background:var(--deep)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,52px)}
+h2{font-size:clamp(25px,3.4vw,34px);margin-bottom:8px}
+h3{margin:0 0 6px;font-size:19px}
+p{margin:0 0 10px;max-width:70ch}
+.sub{color:var(--dim);font-size:18px;margin-top:12px}
+.dim{color:var(--dim)}
+b.y{color:var(--bolt)}b.g{color:var(--wild)}b.r{color:var(--warn)}
+.hero{background:radial-gradient(110% 90% at 90% 0%,#1d4a3a 0%,var(--bg) 62%),var(--bg)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+nav{background:var(--deep);border-bottom:1px solid var(--line)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+.scroll{display:flex;gap:4px;padding:6px max(5vw,16px);white-space:nowrap;overflow-x:auto}
+.scroll a{flex:none;color:var(--dim);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600}
+.scroll a:hover,.scroll a:focus-visible{color:var(--bolt);background:var(--panel);outline:none}
+/* bars */
+.bars{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px clamp(14px,2.4vw,24px)}
+.bars h3{font-size:16px;color:var(--dim);font-weight:600}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center;margin-top:12px}
+.bar .lb{font-size:15px;line-height:1.25}
+.bar .lb small{display:block;color:var(--dim);font-size:13px}
+.track{height:30px;background:#0b222a;border-radius:8px;position:relative}
+.fill{height:100%;border-radius:8px;background:var(--c);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-weight:700;font-size:15px;color:#06131a;min-width:56px}
+.mark{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--bolt)}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr)}.bar{gap:4px}}
+/* combo */
+.combo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px}
+@media(max-width:860px){.combo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:14px}
+.st .n{font-family:Cinzel,serif;font-size:28px;color:var(--c);line-height:1}
+.st h3{margin-top:8px}
+.st p{font-size:15px;color:var(--dim);margin:0}
+.note{margin-top:16px;background:#0b222a;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:16px}
+/* catch */
+.catch{border:2px solid var(--warn);background:#2a1712;border-radius:16px;padding:18px 20px}
+.catch h2{color:var(--warn)}
+/* setup */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card ul{margin:0;padding-left:20px}
+.card li{margin-bottom:6px}
+.sk{margin-top:12px}
+.sk .nm{font-weight:700}
+.sockets{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sock{display:flex;align-items:center;gap:7px;background:#0b222a;border:1px solid var(--line);border-radius:999px;padding:4px 11px 4px 5px;font-size:14px}
+.sock i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--c) 40%,#0004 100%);flex:none}
+/* tests */
+.tests{display:grid;gap:14px;margin-top:18px}
+.t{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:16px clamp(14px,2.4vw,22px)}
+.t[data-s=yes]{border-left-color:var(--wild)}.t[data-s=no]{border-left-color:var(--warn)}.t[data-s=unsure]{border-left-color:var(--bolt)}
+.t .top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.t .num{font-family:Cinzel,serif;font-size:24px;color:var(--bolt)}
+.t h3{font-size:20px;flex:1 1 300px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--dim)}
+.tag.now{color:var(--wild);border-color:var(--wild)}
+.t dl{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:4px 12px;margin:10px 0 12px}
+.t dt{color:var(--dim);font-weight:600}
+.t dd{margin:0}
+@media(max-width:520px){.t dl{grid-template-columns:minmax(0,1fr)}.t dd{margin-bottom:6px}}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button,.btn{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:#0b222a;color:var(--ink);cursor:pointer}
+.pick button:focus-visible,.btn:focus-visible,textarea:focus-visible{outline:2px solid var(--bolt);outline-offset:2px}
+.pick button[aria-pressed=true][data-v=yes]{background:var(--wild);color:#06131a;border-color:var(--wild)}
+.pick button[aria-pressed=true][data-v=no]{background:var(--warn);color:#06131a;border-color:var(--warn)}
+.pick button[aria-pressed=true][data-v=unsure]{background:var(--bolt);color:#06131a;border-color:var(--bolt)}
+textarea{width:100%;margin-top:10px;font:inherit;font-size:16px;background:#0b222a;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:60px;resize:vertical}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.btn.main{background:var(--bolt);color:#06131a;border-color:var(--bolt)}
+#out{display:none;min-height:160px}
+#msg{color:var(--wild);font-weight:600}
+footer{color:var(--dim);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .6s ease}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap grid">
+    <div>
+      <h1>Stag Stampede</h1>
+      <p class="sub">Primal Strikes on a spear, inside your Brinerot Conduit. Redux build at level 72, measured against your current Charged Slash + Conduit.</p>
+      <p style="margin-top:18px;font-size:19px"><b class="g">~1.7× your damage</b> if the boss stays Shocked and 4 of the 7 stags hit.<br><b class="r">~0.64×</b> if the boss is not Shocked.</p>
+      <p class="dim">So the whole build hangs on one thing: <b class="y">Shock on the boss</b>. That is what the tests below are for.</p>
+    </div>
+    <div class="bars" id="bars">
+      <h3>Damage per second at level 72 (Pinnacle boss)</h3>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#combo">The combo</a><a href="#catch">The catch</a><a href="#setup">Setup</a><a href="#tests">Tests</a><a href="#redux">In Redux</a>
+</div></nav>
+
+<section class="band" id="combo">
+  <div class="wrap">
+    <h2>The combo</h2>
+    <p class="dim">One full cycle takes about 2.3 seconds. Stand inside the Conduit the whole time.</p>
+    <div class="combo" id="steps"></div>
+    <div class="note">Every hit inside the Conduit also fires a <b class="y">Brinerot Arc</b> (Lightning Strikes). That's 4 Arcs per cycle, ~6k each.</div>
+  </div>
+</section>
+
+<section class="band alt" id="catch">
+  <div class="wrap">
+    <div class="catch">
+      <h2>The catch: The Storm Lord</h2>
+      <p><b>The Storm Lord</b> (you own it): "Lightning damage from Hits does not Contribute to Shock Chance … Targets you Electrocute are Shocked."</p>
+      <p>Primal Strikes never shocks by itself. With The Storm Lord, Arcs can't shock either. So <b class="r">your only Shock is Electrocute</b>. If Electrocute isn't up when hits 1 and 2 land: no spirits, no stampede.</p>
+      <p class="dim">If tests 1–2 fail, Stag needs a respec of The Storm Lord. I'm not sure what an ascendancy respec costs (test 10).</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="setup">
+  <div class="wrap">
+    <h2>Setup</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>Weapon sets</h3>
+        <ul>
+          <li><b>Set 1: Pronged Spear</b> (level 72 base). Its implicit: "Final Strikes can be performed twice in succession". Same as the Conviction mastery, for free.</li>
+          <li><b>Set 2: Grim Bane.</b> Throw it as the Conduit, swap back to the spear. Don't throw the spear: you can't attack until it comes back.</li>
+          <li><b>Set 3:</b> free, later (Manifold Master).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Gems + supports</h3>
+        <div id="gems"></div>
+        <p class="dim" style="margin-top:10px;font-size:15px">Herald of Thunder, Sniper's Mark, Rending Dash, Shock and Awe, Parry stay. Charged Slash and Sand Scour come off.</p>
+      </div>
+      <div class="card">
+        <h3>Tree swap (10 nodes)</h3>
+        <ul>
+          <li><b class="r">Out:</b> the 2H-only nodes (52392, 25513, 9164, 14997 + 32561, 47856, 51825, 30123, 34210) and The Frenzied Bear.</li>
+          <li><b class="g">In:</b> Coated Arms, Impair, Reaving, One Handed Damage. Spears count as one-handed.</li>
+          <li><b>Keep:</b> Brinerot Ferocity, Mutewind Agility, Flash Storm, both Lightning Penetration nodes.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="tests">
+  <div class="wrap">
+    <h2>Tests to run in game</h2>
+    <p class="dim">Any spear works for most of these. I'm not sure Primal Strikes works with a sword. Tap Yes / No / Not sure, add notes, then <b class="y">Copy results</b> and paste them to me. Your answers stay in this browser.</p>
+    <div class="tests" id="list"></div>
+    <div class="bar2">
+      <button class="btn main" id="copy" type="button">Copy results</button>
+      <button class="btn" id="reset" type="button">Clear answers</button>
+      <span id="msg" role="status"></span>
+    </div>
+    <textarea id="out" readonly aria-label="Results text"></textarea>
+  </div>
+</section>
+
+<section class="band" id="redux">
+  <div class="wrap">
+    <h2>See it in Redux</h2>
+    <p>Pick these three together (level 72):</p>
+    <ul>
+      <li>Tree: <b>STAG tree L72 (95 pts)</b></li>
+      <li>Gear: <b>STAG spear L72</b></li>
+      <li>Skills: <b>STAG Primal L72</b></li>
+    </ul>
+    <p class="dim">Your current build for comparison: tree "MAP TARGET ~lvl 72", gear "CMP 2H sword L72", skills "CMP Slash+Conduit L72". Redux can't show spirits, the Final Strike or the stampede; those bars are hand math. Full math in builds/stag-stampede.md.</p>
+    <footer>Numbers: PoB Redux, Pinnacle boss, enemy Shocked on. 7 stags and the +50% bonus are datamine only (poe2db). 2026-12-12.</footer>
+  </div>
+</section>
+
+<script>
+{
+const bars=[
+  {l:'Current build',s:'Charged Slash + Arcs',v:46.2,c:'#3fb8a9'},
+  {l:'Stag, boss not Shocked',s:'no spirits at all',v:24.5,c:'#ff8a6b'},
+  {l:'Stag, 0 stags hit',s:'stampede misses',v:46.0,c:'#9db6bd'},
+  {l:'Stag, 4 of 7 hit',s:'my main guess',v:79.3,c:'#8fd46a'},
+  {l:'Stag, 7 of 7 hit',s:'all stags connect',v:104.3,c:'#8fd46a'},
+  {l:'Stag, 7 hit + 50%',s:'if hidden bonus is real',v:133.4,c:'#c9e8a0'}
+];
+const max=140;
+document.getElementById('bars').insertAdjacentHTML('beforeend',bars.map(b=>`<div class="bar"><div class="lb">${b.l}<small>${b.s}</small></div><div class="track"><div class="mark" style="left:${46.2/max*100}%"></div><div class="fill" style="width:${b.v/max*100}%;--c:${b.c}">${b.v}k</div></div></div>`).join('')+'<p class="dim" style="font-size:13px;margin:10px 0 0">Dashed line = your current build.</p>');
+
+const steps=[
+  {n:'1',h:'Strike',p:'If the boss is Shocked: a Wildwood spirit (~19k).',c:'#8fd46a'},
+  {n:'2',h:'Strike',p:'Same: a 2nd spirit if Shocked.',c:'#8fd46a'},
+  {n:'3',h:'Final Strike',p:'~12k. Exposure (lower resists), uses up the Shock.',c:'#f4ec7a'},
+  {n:'4',h:'Stampede',p:'Up to 7 stags, ~19k each. How many hit is the big unknown.',c:'#c9e8a0'},
+  {n:'5',h:'Final Strike again',p:'Pronged Spear lets you do it twice.',c:'#f4ec7a'}
+];
+document.getElementById('steps').innerHTML=steps.map(s=>`<div class="st" style="--c:${s.c}"><div class="n">${s.n}</div><h3>${s.h}</h3><p>${s.p}</p></div>`).join('');
+
+const gems=[
+  {n:'Primal Strikes (main)',c:'#8fd46a',s:[['Lightning Attunement','#8fd46a'],['Concentrated Area','#5fc6f0'],['Elemental Armament II','#e05030'],['Rapid Attacks II','#8fd46a']]},
+  {n:'Conduit of the Stormy Seas',c:'#c8c8c8',s:[['Elemental Penetration','#5fc6f0'],['Elemental Armament II','#e05030'],['Prolonged Electrocution','#5fc6f0'],['Lightning Attunement','#8fd46a']]}
+];
+document.getElementById('gems').innerHTML=gems.map(g=>`<div class="sk"><div class="nm">${g.n}</div><div class="sockets">${g.s.map(x=>`<span class="sock" style="--c:${x[1]}"><i></i>${x[0]}</span>`).join('')}</div></div>`).join('');
+
+const tests=[
+  {h:'Do spirits appear with only Storm Lord Shock?',when:'now',do:'Throw the Conduit, stand in it, hit a rare or boss with Primal Strikes.',look:'Green stag spirits after hits 1 and 2. Check the Shock icon on the enemy.',why:'Yes = The Storm Lord is fine. No = respec it or Stag is dead.'},
+  {h:'How often is the boss Shocked?',when:'now',do:'Fight a boss inside the Conduit for ~30 seconds.',look:'The Shock / Electrocute icon on the boss: always, about half the time, or rarely?',why:'This is the main damage switch. Write a rough % in notes.'},
+  {h:'How many stags hit one boss?',when:'now',do:'Final Strike a Shocked boss. A short video helps.',look:'Count the stags that hit the boss, out of 7.',why:'4 = ~79k, 7 = ~104k (bars above).'},
+  {h:'Any stampede without Shock?',when:'now',do:'Final Strike an enemy that is NOT Shocked.',look:'Do any stags come out?',why:'Tells us if Shock is required for the stampede too.'},
+  {h:'Do Arcs fire on every Primal hit?',when:'now',do:'Attack inside the Conduit.',look:'An Arc on each Strike, Final Strike included?',why:'Hand math counts 4 Arcs per cycle.'},
+  {h:'Primal Strikes gem text',when:'now',do:'Screenshot or Ctrl+C the gem tooltip, all pages (normal, spirits, Final Strike).',look:'Spirit damage %, number of stags, any "+50%" line.',why:'In-game text beats datamine. Paste it in notes.'},
+  {h:'Same support in two skills?',when:'now',do:'Try a second Lightning Attunement or Elemental Armament II in another skill.',look:'Does the game allow it?',why:'Both skills use the same two supports.'},
+  {h:'Does the 2nd Final Strike also release stags?',when:'later',do:'Needs a Pronged Spear (level 72) or the Conviction mastery.',look:'Stags after the 2nd Final Strike, or only the 1st?',why:'Shock is already used up by the 1st.'},
+  {h:'Exposure on bosses',when:'later',do:'Final Strike a boss.',look:'Exposure icon on the boss? How long does it last?',why:'Redux halves it on Pinnacle bosses.'},
+  {h:'Respec cost for The Storm Lord',when:'now',do:'Ask the game what refunding The Storm Lord costs (don\'t do it yet).',look:'The price.',why:'Needed if test 1 or 2 fails.'}
+];
+const KEY='stag-tests-v1';
+let st={};
+try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=document.getElementById('list');
+const draw=()=>{
+  list.innerHTML=tests.map((t,i)=>{const a=st[i]||{};return `<article class="t" data-s="${a.s||''}" data-i="${i}">
+  <div class="top"><span class="num">${i+1}</span><h3>${t.h}</h3><span class="tag ${t.when==='now'?'now':''}">${t.when==='now'?'test now':'later (level 72 / mastery)'}</span></div>
+  <dl><dt>Do</dt><dd>${t.do}</dd><dt>Look for</dt><dd>${t.look}</dd><dt>Why</dt><dd>${t.why}</dd></dl>
+  <div class="pick">${[['yes','Yes'],['no','No'],['unsure','Not sure']].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${a.s===v}">${l}</button>`).join('')}</div>
+  <textarea id="note-${i}" placeholder="Notes (numbers, what you saw)" aria-label="Notes for test ${i+1}">${esc(a.n||'')}</textarea>
+  </article>`}).join('');
+};
+draw();
+list.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-v]');if(!b)return;
+  const card=b.closest('.t'),i=card.dataset.i,v=b.dataset.v;
+  st[i]=st[i]||{};st[i].s=st[i].s===v?'':v;save();
+  card.dataset.s=st[i].s;
+  card.querySelectorAll('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===st[i].s));
+});
+list.addEventListener('input',e=>{
+  if(e.target.tagName!=='TEXTAREA')return;
+  const i=e.target.closest('.t').dataset.i;st[i]=st[i]||{};st[i].n=e.target.value;save();
+});
+const label={yes:'YES',no:'NO',unsure:'NOT SURE'};
+const msg=document.getElementById('msg'),out=document.getElementById('out');
+document.getElementById('copy').addEventListener('click',async()=>{
+  const txt='Stag Stampede test results\n'+tests.map((t,i)=>{const a=st[i]||{};return `${i+1}. ${t.h}: ${label[a.s]||'not tested'}${a.n?' | '+a.n.trim():''}`}).join('\n');
+  out.value=txt;
+  try{await navigator.clipboard.writeText(txt);msg.textContent='Copied. Paste it to me.';out.style.display='none'}
+  catch(e){out.style.display='block';out.focus();out.select();msg.textContent='Copy was blocked: select the text below and copy it.'}
+});
+document.getElementById('reset').addEventListener('click',()=>{st={};save();draw();msg.textContent='Cleared.';out.style.display='none'});
+}
+</script>
+</body>
+</html>
