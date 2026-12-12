@@ -323,3 +323,14 @@ Redux at lvl 72: Arc 2487 CombinedDPS, EHP 2144 (vs 1843 for spec 2 at same lvl)
 - 4th support socket: Conduit + Lightning Attunement (Redux +24.5% Arc at lvl 65), Charged Slash + Lightning Attunement (+29.5%). Skip Ambrosia (eats 35% of mana flask charges per use) and Elemental Focus (no ailments → breaks The Storm Lord loop).
 - Level skill gems with uncut gems as tiers unlock (Charged Slash 12, Eviscerate 13, Rending Dash 12, Herald 11).
 - More Spirit later (Redux expects 100 by end of campaign) → Deadly Herald on Herald of Thunder (+20 Spirit, 30% more).
+
+## Frenzy Charges for boss damage (2026-12-12)
+Problem: Frenzy sits unused on bosses → **The Frenzied Bear (allocated) is off**: "25% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds". Same size as Locked On's 25% (+10.7% Arc in Redux) → ~+10% when on `estimate`.
+Fix: **Echoing Strikes** (Redux text: Spell, CD 9.00 s at L20, "Consume all Frenzy Charges to Empower your next Strike… afterimages… Echo the Strike", "1 afterimage, plus 1 additional afterimage per Frenzy Charge Consumed" — not calculated by Redux). poe2db (older): afterimages deal 50% less damage.
+- Loop: Rending Dash (3 Frenzy on Unique) → Echoing Strikes → Charged Slash (4 afterimages ≈ 1 + 4 × 0.5 = 3 Slashes in one) → Slash spam → repeat.
+- Cooldown Recovery II on Echoing Strikes: 9 s / 1.4 ≈ 6.4 s → under 8 s, Frenzied Bear never drops.
+- Afterimage Strikes inside the Conduit radius may trigger Arcs too (`unverified`, Arc CD 0.15 s caps it).
+- Spare Frenzy between Echoing casts (Dash refills every ~2.9 s): Eviscerate only if it beats the Slash time it costs — depends on whether 53k is DPS or total (still unknown).
+- Slot: Echoing Strikes replaces Sand Scour (Sand Scour eats a Frenzy anyway).
+- Skip Viridi's Will: only the skill that consumed the charge gains the lightning (= Echoing Strikes itself).
+Redux note: the MCP tools have no weapon-set allocation (alloc_node is main tree only); specs 2/3 show weapon set nodes as main nodes.
