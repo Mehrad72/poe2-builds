@@ -278,3 +278,14 @@ Redux now has 1.0 skills, but marks as "not calculated": Eviscerate's Strikes/Fr
 - **Rending Dash** (Dismember I, Second Wind I, CDR I): Second Wind I adds 0 average uses (twice the uses, 50% less recovery). → swap Second Wind I for anything; CDR I → **CDR II** (40%).
 - **Herald** (EA II, Elemental Focus): Elemental Focus = "cannot inflict Elemental Ailments". Swap for Lightning Attunement (same size gain, keeps ailments).
 - **Sand Scour**: consumes a Frenzy Charge if one is there → steals Eviscerate Strikes. Don't use it before Eviscerate on bosses.
+
+## Live tune (Redux, 2026-12-12, lvl 54, enemy = Redux Pinnacle preset)
+Applied in Redux (not saved to disk; checkpoint `tree-before-tune` restores the old tree).
+Tree (69/69, same budget):
+- Out: Spreading Shocks 11578 + Shock Chance 4 (dead: The Storm Lord says lightning hits don't contribute to Shock chance), Defiance 32354 (80% only on Low Life), Saqawal's Talon 62237.
+- In: Locked On 56999 (25% increased Damage with Hits vs Rare/Unique, 15% accuracy) via 30829, 11855, 44014.
+- Cost: armour 5332 → 4629, cold res −5, EHP 1624 → 1562 (−3.8%).
+Gems: Conduit Chain I → Elemental Armament II · Charged Slash Innervate → Elemental Penetration · Rending Dash CDR I → CDR II (kept Second Wind: 2 Dashes = 2 back-to-back Eviscerates inside a 15 s armour-break window) · Herald Elemental Focus → Lightning Attunement.
+Result (Redux CombinedDPS): **Arc 954 → 1320 (+38%)**, **Charged Slash 509 → 871 (+71%)**. Eviscerate not scored (Redux doesn't model Strikes); Locked On applies to it too.
+Next with more points / weapon set points (both sets, same nodes): Flash Storm 12337 (6 pts: 15% + 6% lightning pen, +18.5% Arc) or Forces of Nature 3985 (5 pts: 15% ele pen for attacks, +18.8% Arc). Pick one: Elemental Penetration support already gives 30%, two pen sources overshoot 50% res.
+Kept on purpose: Thunderstruck (electrocute loop with The Storm Lord), The Frenzied Bear (25% inc dmg after consuming Frenzy — Eviscerate keeps it up; Redux scores 0 as condition is off), Relentless (removing it drops 3 nodes and 1193 armour).
