@@ -203,7 +203,7 @@ a{color:var(--s2)}
     </ol></div>
     <div class="box"><h3>Skip</h3><ol class="rot">
       <li><span><b>Echoing Strikes</b>: consumes all Frenzy. Fights Eviscerate.</span></li>
-      <li><span><b>Sand Scour</b>: eats a Frenzy if it can. Bloodied Blade is the better Ready Stance key.</span></li>
+      <li><span><b>Sand Scour</b>: eats a Frenzy if it can, same as Bloodied Blade. No Frenzy-free Ready Stance key found yet.</span></li>
       <li><span><b>Gladiator’s Prowess</b>: dual swords only. We use a 2H sword.</span></li>
     </ol></div>
   </div>
@@ -235,7 +235,7 @@ const skills=[
   {c:S1,nm:'Eviscerate',meta:'Set 1 · boss + pack nuke',sup:['Brutality II','Close Combat II','Heightened Charges','Perpetual Charge','Heft'],alt:['Dismember II (maps, swap for Heft)']},
   {c:S1,nm:"Sniper's Mark",meta:'Boss Frenzy · crit pops it: 1 / 2 / 3 Frenzy (normal-magic / rare / unique)',sup:['Charge Profusion I','Prolonged Duration I','Efficiency I']},
   {c:S1,nm:'Rending Dash',meta:'Set 1 · kill = 1 / 2 / 3 Frenzy, cull, keeps Ready Stance',sup:['Charge Profusion II','Second Wind','Cooldown Recovery II','Close Combat I','Dismember I']},
-  {c:S1,nm:'Bloodied Blade',meta:'Set 1 · hold the key for Ready Stance',sup:[]},
+  {c:S1,nm:'Bloodied Blade',meta:'Set 1 · Ready Stance key · eats a Frenzy, so hold it right after Eviscerate when you have 0',sup:[]},
   {c:S1,nm:'Charged Slash',meta:'Set 1 · filler, clear · projectiles need Ready Stance',sup:['Chain II','Innervate','Static Shocks','Rapid Attacks II','Living Lightning II']},
   {c:S1,nm:'Parry + Engage',meta:'Backup Frenzy · Parry comes from the Flourished Longsword · Engage on a Parried enemy = 1 Frenzy',sup:[]},
   {c:S2,nm:'Conduit of the Stormy Seas',meta:'Set 2 · from Lab 1 (Brinerot), no gem to find',sup:['Elemental Penetration','Prolonged Electrocution','Chain'],open:2},
@@ -282,7 +282,7 @@ const labs=[
 ];
 document.getElementById('labs').innerHTML=labs.map(l=>`<div class="lab"><div class="n">${l.n}</div><h3>${l.h}</h3><p>${l.p}</p></div>`).join('');
 
-const boss=['Swap to set 2, throw Conduit on the boss (two with Deadly Current).','Swap back to set 1.',"Sniper's Mark on the boss. Hit it until a crit pops the mark: 3 Frenzy.",'Intimidate, if you use it.','Eviscerate: 9 Strikes from 3 Frenzy, each inside the Conduit fires Arcs.','Charged Slash until the mark is back (6 s). Rending Dash adds or a low-life boss for cull + Frenzy. Recast Conduit every 6 s or after 10 hits.'];
+const boss=['Swap to set 2, throw Conduit on the boss (two with Deadly Current).','Swap back to set 1.',"Sniper's Mark on the boss. Hit it until a crit pops the mark: 3 Frenzy.",'Intimidate, if you use it.','Eviscerate: 9 Strikes from 3 Frenzy, each inside the Conduit fires Arcs.','Now hold Bloodied Blade: 0 Frenzy left to eat, so you get Ready Stance for free.','Charged Slash until the mark is back (6 s). Rending Dash adds or a low-life boss for cull + Frenzy. Recast Conduit every 6 s or after 10 hits.'];
 const maps=['Charged Slash from Ready Stance to open. Its projectiles through the Conduit fire Arcs; Ruin adds splash.','Rending Dash into a rare.','Eviscerate through the pack. Kills add Strikes; Dismember II makes chunks.','Repeat. The Conduit lasts 30 s, so drop it in big rooms only.'];
 document.getElementById('boss').innerHTML=boss.map(x=>`<li><span>${x}</span></li>`).join('');
 document.getElementById('maps').innerHTML=maps.map(x=>`<li><span>${x}</span></li>`).join('');
@@ -302,8 +302,10 @@ const checks=[
   ['Ready Stance','Done: hold Bloodied Blade. Rending Dash keeps the stance.'],
   ["Sniper's Mark",'Works in game (your report). Done.'],
   ['Parry sword base','Done: Flourished Longsword grants Parry.'],
-  ['Does Bloodied Blade eat Frenzy?','Hold it with charges up: do they drop? If yes, we need another Ready Stance key.'],
-  ['Your main sword','Damage, attack speed, crit. To compare with the Flourished Longsword.']
+  ['Does Bloodied Blade eat Frenzy?','Yes (your test). Use it only at 0 Frenzy, right after Eviscerate.'],
+  ['Charged Slash tags','Alt-hover: is it a Strike? If yes, Lightning Strikes gives Arcs without Ready Stance after Lab 2.'],
+  ['Does Charged Slash end Ready Stance?','One projectile volley per stance, or many?'],
+  ['Your main sword','Done: Chimeric Beak and Glyph Stinger, both fine.']
 ];
 const KEY='se-checks';
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}

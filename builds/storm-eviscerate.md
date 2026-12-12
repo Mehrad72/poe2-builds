@@ -97,11 +97,13 @@ CD 8 s, empowers 1 attack per 10 enemy Power (max 50), empowered attacks Trigger
 | Rending Dash (L5→6) | CD 4.90 → 4.80 s · 86 → 93% · 90% attack speed · "Can be used in Ready Stance without breaking the stance." · "Each enemy killed by this dash grants a Frenzy Charge": normal/magic 1, rare 2, unique 3 · Culling Strike · Blood Loss consumed 35 → 36% | Rarity Frenzy is on kill. CD drops with gem level (9.60 s at the earlier low-level screenshot). Keeps Ready Stance → Charged Slash projectiles still fire after a dash. |
 | Engage (L4) | 15 mana · 79% · "Consumes Parried on Hit to grant 1 Frenzy Charge" · usable while using other skills (interrupt) | 1 Frenzy per parry, not 1-3 (datamine). Backup boss Frenzy. |
 | Flourished Longsword (user's rare: Honed … of the Boxer) | 2H · 57-81 phys · 5% crit · 1.20 APS · req L33, 39 Str, 29 Dex · **Grants Skill: Parry** · adds 12-21 phys · 45% stun buildup | Parry source for Engage. Use in set 1 if it's the best sword, so Parry is always there. |
-| Bloodied Blade (L6-7) | Hold → Ready Stance, or Blood Stance if it consumed Parried or expended a Frenzy Charge | User's Ready Stance key. `unverified`: does it spend Frenzy on its own? |
+| Bloodied Blade (L6-7) | Hold → Ready Stance, or Blood Stance if it consumed Parried or expended a Frenzy Charge | User's Ready Stance key. **User tested 2026-12-11: it does consume Frenzy.** Fix: hold it right after Eviscerate (Eviscerate consumes all Frenzy → 0 left to eat). After Lab 2, Lightning Strikes makes Ready Stance optional if Charged Slash is a Strike (vaal.tools tags say yes, in-game not checked). |
 | Sand Scour (L6) | "Consumes a Frenzy Charge if possible" · interrupt · hold → Ready Stance | Eats Frenzy → skip. |
 | Echoing Strikes (L9) | Spell · CD 11.20 s · "Consume all Frenzy Charges" · 1 afterimage + 1 per Frenzy | Fights Eviscerate for Frenzy → skip. |
 | Gladiator's Prowess (L9) | Requires Dual Swords | Not for a 2H build → skip. |
 | Blade Conduit (L9) | Attack · AoE, Lightning, Duration, Nova · CD 6.00 s · 65% attack speed · **219%** · 100% phys → lightning · 3 m nova + Shocked Ground 4 s | Not Strike / Projectile → no Arcs. Idea `unverified`: Shocked Ground + Coursing Energy (5 pts, "Lightning Damage from Hits against enemies on Shocked Ground Contributes to Electrocution Buildup") → more Combat Frenzy. |
+
+User's swords (2026-12-11, user: "my swords are fine"): Chimeric Beak (Rippled Longsword) 47-99 phys, 8-12 fire, 1-39 lightning, 8% crit, 1.41 APS · Glyph Stinger (Ritual Sword) 50-95 phys, 8-12 fire, 2-20 lightning, 6.15% crit, 1.20 APS, 5.22% phys leeched as mana.
 
 ## Gameplay loop
 **Boss (every ~4.1 s):** set 2 → Conduit on the boss (2 Conduits with Deadly Current) → set 1 → Rending Dash (3 Frenzy on unique) → [Intimidate] → Eviscerate (9 Strikes, each Strike in the Conduit radius triggers Arc) → Charged Slash until Dash is back. Recast Conduit every 6 s or when hit 10 times.
