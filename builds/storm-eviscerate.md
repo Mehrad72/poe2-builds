@@ -254,3 +254,18 @@ Set 2 (thrown weapon) gets the same lightning nodes (Flash Storm, Lightning Rod,
 - Physical max hit 4,680: find phys-as-elemental or more life % in 1.0 gear/tree.
 - +max Frenzy Charges node: not in the tree yet. Check in game.
 - Which weapon set's passives Arc uses (set 2 throw or set 1 live).
+
+## Support picks (2026-12-12, char lvl 54 → max support tier 4)
+Source: poe2db support pages, pulled 2026-12-12. Redux can't score Eviscerate / Charged Slash / Rending Dash / Conduit (not in its gem data), so this is hand math.
+
+| Skill | Pick, in order | Why (poe2db numbers) |
+|---|---|---|
+| Eviscerate (3 base) | Heavy Swing · Heightened Charges · Brutality II · [4th] Close Combat I | 35% more melee phys · 25% chance charge benefits doubled: 12 → 24 Strikes, strike sum 15.3 → 37.8, expected ×1.37 · 30% gained as phys · 20% more within 1 m (Eviscerate teleports onto the target) |
+| Conduit (Arcs, Bolts) | Elemental Armament II · Lightning Attunement · Cooldown Recovery II | 25% more elemental attack · 25% gained as lightning · 40% increased CDR: Arc CD 0.15 s → ~0.107 s = 6.7 → 9.3 Arcs/s cap `unverified: does it apply to the Arc trigger CD?` |
+| Charged Slash | Lightning Attunement · Elemental Armament II · [3rd] Rapid Attacks II | Slash is 75% lightning after conversion · 20% increased attack speed = more Slashes = more Arc triggers |
+| Rending Dash | Cooldown Recovery II | Frenzy source on bosses: 40% CDR → 3 Frenzy every ~2.9 s instead of 4.1 s. Charge Profusion useless: Dash already gives 3 on a Unique (max 3). |
+| Sniper's Mark | Charge Profusion I · Mark for Death II (if mace set) | 30% chance extra charge · 40% increased Armour Break taken |
+| Armour Breaker (mace) | Armour Demolisher II | 70% more Armour Break |
+| Herald of Thunder | keep EA II + Elemental Focus; Deadly Herald (30% more, +20 Spirit) if Spirit allows | |
+
+Avoid: Exploit Weakness (consumes Fully Broken Armour on the first Strike: kills the 25%/50% debuff for the other Strikes), Rapid Attacks on Eviscerate (Strike count, not speed, sets damage), Chain on boss skills (chains need other targets), Ancestral Call on Eviscerate (can't support skills with a usage condition: Eviscerate requires a Frenzy Charge, likely counts `unverified`), Overamplification (shocks reflect to you).
