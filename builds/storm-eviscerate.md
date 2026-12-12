@@ -108,7 +108,11 @@ CD 8 s, empowers 1 attack per 10 enemy Power (max 50), empowered attacks Trigger
 
 User's swords (2026-12-11, user: "my swords are fine"): Chimeric Beak (Rippled Longsword) 47-99 phys, 8-12 fire, 1-39 lightning, 8% crit, 1.41 APS · Glyph Stinger (Ritual Sword) 50-95 phys, 8-12 fire, 2-20 lightning, 6.15% crit, 1.20 APS, 5.22% phys leeched as mana.
 
+## Weapon set points are NOT extra points (user in-game report, 2026-12-11)
+A weapon set point is one of your normal passive points, marked as a weapon set point: it buys one node in set 1 AND one node in set 2. User has 12 at lvl 45 (24 near endgame). So set 1's total budget = your normal points, nothing more. Weapon set points only let set 2 differ from set 1. **Every plan here that treats weapon set points as free extras (P1 "main 108 + 30 per set", the 12-point plan below) overcounts.** Redux's "24 per set" is the same mistake.
+
 ## Single-target fix (2026-12-11, live char in Redux: lvl 45, Saw Blade 2H, 0 weapon set points spent)
+**Revised after the weapon set correction:** best fixes cost no points. (1) Close Combat → Heavy Swing, keep Brutality II: (130 + 42 Brutality phys) × 1.35 + 5 = 237 vs 177 × 1.2 = 212 → **×1.12**. (2) Eviscerate 20% quality: 9 → 12 Strikes, **×1.42**. (3) Gem lvl 12 at char 46 (152%), lvl 13 at 52 (162%). Tree notables below now cost ~14 real points refunded from the main tree for about ×1.25 on top: low value per point.
 Tree is fine for Eviscerate: 155% inc 2H damage (9 × 10% + Overwhelm 25% + Singular Purpose 40%), 45% melee, ~47% attack. Only 30% lightning is Slash-only. Problem = few Strikes per use.
 Strike sum = 142% × (N + 0.05 × N(N−1)/2), N = Strikes (Eviscerate in-game text). Now N = 9 → 10.8.
 | Fix | Source | Effect |
