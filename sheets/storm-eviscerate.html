@@ -179,7 +179,7 @@ a{color:var(--s2)}
       <h3 style="margin-top:16px">Gear that matters</h3>
       <ol class="rot">
         <li><span><b>Two big 2H swords.</b> Physical damage %, flat physical, attack speed.</span></li>
-        <li><span><b>Mana leech on a ring.</b> Eviscerate costs 85 mana before support multipliers.</span></li>
+        <li><span><b>Mana leech.</b> Eviscerate costs 40 mana at gem lvl 11 and more as it levels, plus support multipliers. Glyph Stinger's 5.22% leech covers it.</span></li>
         <li><span><b>Flat lightning on the throw weapon</b> only if you take Tsoatha's Blessing.</span></li>
       </ol>
     </div>
@@ -201,8 +201,9 @@ a{color:var(--s2)}
     <div class="box"><h3>Maybe</h3><ol class="rot">
       <li><span><b>Blade Conduit</b>: 219% lightning nova at gem level 9, 6 s cooldown, leaves Shocked Ground. Not a Strike or projectile, so no Arcs. But Shocked Ground feeds Herald of Thunder, and Coursing Energy (5 points) turns it into Electrocute for Combat Frenzy. Idea, not tested.</span></li>
     </ol></div>
-    <div class="box"><h3>Skip</h3><ol class="rot">
-      <li><span><b>Echoing Strikes</b>: consumes all Frenzy. Fights Eviscerate.</span></li>
+    <div class="box"><h3>Bridge: level 31 to 40</h3><ol class="rot">
+      <li><span><b>Echoing Strikes</b> (gem lvl 9: 11.2 s cooldown): spends all Frenzy, your next Strike gets 1 afterimage + 1 per Frenzy. Sniper's Mark on the boss → 3 Frenzy → Echoing Strikes → Charged Slash. Drop it at 41 when Eviscerate needs the Frenzy.</span></li>
+    </ol><h3 style="margin-top:14px">Skip</h3><ol class="rot">
       <li><span><b>Sand Scour</b>: eats a Frenzy if it can, same as Bloodied Blade. No Frenzy-free Ready Stance key found yet.</span></li>
       <li><span><b>Gladiator’s Prowess</b>: dual swords only. We use a 2H sword.</span></li>
     </ol></div>
@@ -227,12 +228,12 @@ const ladder=[
   {lv:'T5',lvl:'gem tier 5 · CD 4.9 s at gem lvl 5',nm:'Rending Dash',t:'Kill = Frenzy: 1 / 2 / 3 by rarity. Culls. Keeps Ready Stance.'},
   {lv:'Lv 22',lvl:'gem tier 7 · 41 Dex',nm:"Sniper's Mark",t:'Boss Frenzy, no parry: mark it, crit it, get 3 Frenzy. 6 s cooldown.'},
   {lv:'Lv 26',lvl:'gem tier 8 · 48 Dex',nm:'Combat Frenzy',t:'30 Spirit. Frenzy when you Electrocute.'},
-  {lv:'Lv 41',lvl:'gem tier 11',nm:'Eviscerate',t:'The nuke. Full loop online from here.'}
+  {lv:'Lv 41',lvl:'gem tier 11 · 41 Str, 41 Dex',nm:'Eviscerate',t:'The nuke. In-game text matches the plan: 3 Strikes per Frenzy, 142% at gem lvl 11, 40 mana.'}
 ];
 document.getElementById('ladder').innerHTML=ladder.map((s,i)=>`<div class="step${i==4?' now':''}"><div class="lv">${s.lv}</div><div class="lvl">${s.lvl}</div><h3>${s.nm}</h3><p>${s.t}</p></div>`).join('');
 
 const skills=[
-  {c:S1,nm:'Eviscerate',meta:'Set 1 · boss + pack nuke',sup:['Brutality II','Close Combat II','Heightened Charges','Perpetual Charge','Heft'],alt:['Dismember II (maps, swap for Heft)']},
+  {c:S1,nm:'Eviscerate',meta:'Set 1 · boss + pack nuke · from level 41',sup:['Brutality II','Close Combat II','Heightened Charges','Perpetual Charge','Heft'],alt:['Dismember II (maps, swap for Heft)']},
   {c:S1,nm:"Sniper's Mark",meta:'Boss Frenzy · crit pops it: 1 / 2 / 3 Frenzy (normal-magic / rare / unique)',sup:['Charge Profusion I','Prolonged Duration I','Efficiency I']},
   {c:S1,nm:'Rending Dash',meta:'Set 1 · kill = 1 / 2 / 3 Frenzy, cull, keeps Ready Stance',sup:['Charge Profusion II','Second Wind','Cooldown Recovery II','Close Combat I','Dismember I']},
   {c:S1,nm:'Bloodied Blade',meta:'Before Lab 2 only · Ready Stance key · eats a Frenzy, so hold it right after Eviscerate. Drop it after Lab 2.',sup:[]},
@@ -305,7 +306,7 @@ const checks=[
   ['Does Bloodied Blade eat Frenzy?','Yes (your test). Use it only at 0 Frenzy, right after Eviscerate.'],
   ['Charged Slash tags','Done: it is a Strike. After Lab 2 no Ready Stance needed.'],
   ['Support Gem Capacity','Your tooltips show it faintly (Str 7/10, Int 1/2). Hover it and send me what it says.'],
-  ['Does Charged Slash end Ready Stance?','One projectile volley per stance, or many?'],
+  ['Does Charged Slash end Ready Stance?','Yes: one projectile volley per stance (your answer).'],
   ['Your main sword','Done: Chimeric Beak and Glyph Stinger, both fine.']
 ];
 const KEY='se-checks';
