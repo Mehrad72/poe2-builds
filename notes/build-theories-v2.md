@@ -36,7 +36,7 @@ L20 gem %, no supports, single target, % per second. Base weapon 1.2 APS for eve
 
 ---
 
-## 1. Stag Stampede — Primal Strikes (spear) **[top new pick]**
+## 1. Stag Stampede — Primal Strikes (spear) — **DEAD for bossing** (user in-game report 2026-12-12: ~1 stag hits a boss, Final Strike fires no Arc; ties at best)
 **Redux build + hand math (2026-12-12): `builds/stag-stampede.md`.** L72: ~79k/s (4 of 7 stags hit, no +50%) vs 46.2k for the current Slash+Conduit, ties if the stampede misses, ~0.64x with no Shock. The Storm Lord blocks Arc Shock.
 Primal Strikes (poe2db, L20): Melee Strike, Lightning, Payoff · 80% attack speed · normal strikes **250%** (40% → lightning) · first two strikes "conjure a charging Wildwood spirit if they Hit a Shocked enemy" · **Final Strike 312%**, 35% less attack speed, 60% → lightning, **"Inflict Elemental Exposure on Hit, lowering Total Elemental Resistances by 50%"**, "Consume Shock on Hit" → stampede of **7 spirits** (hidden `primal strikes number of stags [7]`) · Spirits **435%** each, 100% lightning, hidden "stampede damage +50% final".
 - Shock source (Primal "never shock"s itself): Brinerot Conduit. Strikes in radius fire Arcs (Lightning Strikes); Arc lightning shocks. **Skip The Storm Lord** here (it stops lightning hits contributing to Shock chance).

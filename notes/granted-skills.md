@@ -177,3 +177,12 @@ vaal.tools: "Early 1.0 Datamine: Errors possible. Fixes rolling in over the day.
 - **Blade Conduit** — Lightning Nova · T9 · CD 6 s · 65% atk speed · **374%** · 100% Phys → Lightning · Shocked Ground 3 m, 4 s
 - **Blood Rage** — **Spear skill** (no weapon req shown) · T7 · 33 Life · CD 8 s · consumes all Rage, 5% surpassing chance per Rage to gain a Frenzy Charge
 - **Cyclone note:** "Elemental cyclones Gain 50% of damage as damage of the corresponding Type" (overlapping an elemental ground).
+
+## 4. Primal Strikes — `in-game` (user tooltip paste, 2026-12-12, gem level 12)
+Attack, Melee, Strike, AoE, Lightning, Payoff · Level 12 · Cost 20 Mana · Attack Speed 80% of base · Attack Damage 169% · Requires Level 46, 82 Dex · **Requires: Spear**
+"Perform a Lightning-charged stab that can be chained into a combination of up to three attacks. The first two attacks conjure a charging Wildwood spirit if they Hit a Shocked enemy and refresh Shock duration. The third attack is a large swipe that inflicts Elemental Exposure, and can Consume Shock to conjure a stampede of spirits."
+- Normal Strikes: Converts 40% of Physical damage to Lightning damage · +0.5 metres to Melee Strike Range
+- Final Strike: Attack Damage 211% · Inflict Elemental Exposure on Hit, lowering Total Elemental Resistances by 50% · 35% less Attack Speed · Converts 60% of Physical damage to Lightning damage · +1.7 metres to Melee Strike Range · Consume Shock on Hit
+- Spirits: Attack Damage 266% · Converts 100% of Physical damage to Lightning damage · Charge length is 8.6 metres · Charge width is 1.8 metres
+- No stag count and no "+50%" line in the tooltip (both were poe2db hidden stats).
+- User in-game report: Final Strike does not trigger Brinerot Arc (Lightning Strikes); the first two strikes do. ~1 stag hits a single boss.

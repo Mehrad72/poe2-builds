@@ -1,5 +1,5 @@
 # Stag Stampede (Primal Strikes spear + Conduit)
-Status: testing (Redux built 2026-12-12, hand math done, needs in-game tests)
+Status: **dead for bossing** (user in-game tests 2026-12-12: only ~1 stag hits a boss, Final Strike fires no Arc). Possible map-clear skill only.
 Core loop: Brinerot Conduit gives Shock → Primal Strikes' first two hits on a Shocked enemy conjure Wildwood spirits → Final Strike (twice, from Pronged Spear) consumes Shock, applies Exposure, releases the stampede → every Strike in the Conduit radius also fires a Brinerot Arc.
 
 Theory source: `notes/build-theories-v2.md` §1. This doc is the Redux build of that idea, at L72, measured against the user's current Charged Slash + Conduit setup.
@@ -110,3 +110,33 @@ Skill ratios (Primal L20 text in Redux; poe2db for the stampede):
 4. Is Final Strike Exposure −50% reduced on bosses in game the way Redux halves it?
 5. Ascendancy respec cost for The Storm Lord.
 6. Can the same support gem go in two skills?
+
+## In-game test results (user in-game report, 2026-12-12)
+| # | Test | Result |
+|---|---|---|
+| 1 | Spirits/stampede with only The Storm Lord's Shock | **Yes.** Stampede came out hitting the boss inside the Conduit. |
+| 2 | Shock uptime | Electrocute buildup on the boss ~95% of the time; full Electrocute ~20–40%. Real Shock uptime unknown: the first two strikes "refresh Shock duration", so it may run above the Electrocute uptime. |
+| 3 | Stags that hit one boss | **~1.** Stags spread out (charge 8.6 m long, 1.8 m wide). Built for AoE clear. No known support to bunch them up (`unverified`). |
+| 4 | Stampede with no Shock | **No.** |
+| 5 | Arcs per Primal hit | First two strikes yes, **Final Strike no**. So 2 Arcs per cycle, not 4. |
+| 6 | Gem text | In-game, gem level 12: normal 169%, Final 211%, Spirits 266%. Same text as Redux. Redux L20 = 250/434/312. No stag count or "+50%" line in game. |
+| 7 | Same support in two skills | Not sure (not settled). |
+| 8 | 2nd Final Strike stampede | Not sure (needs Pronged Spear / Conviction). |
+| 9 | Exposure on bosses | Not tested. |
+| 10 | Storm Lord respec cost | User: price is fine. |
+
+### Hand math redone with the results
+- 1 stag in the stampede, 2 Arcs per cycle, cycle 2.28 s, same Redux hits (normal 9,177, Final 12,178, Arc 6,051).
+- Spirit: 18,951 using the L20 ratio (434/250). Using the in-game L12 ratio (266/169): 17,189. The Redux gem is L17, so the real value sits between.
+- Boss Shocked: (2×9,177 + 2×12,178 + 2×18,951 + 1×18,951 + 2×6,051) / 2.28 = **49.0k** (46.7k with the L12 ratio).
+- Boss not Shocked: (2×9,177 + 2×12,178 + 2×6,051) / 1.2 / 2.28 = **20.1k**.
+
+| Shock uptime | Stag | Current (Slash + Arcs) |
+|---|---|---|
+| 30% | 28.8k | 40.8k |
+| 60% | 37.5k | 43.1k |
+| 95% | 47.6k | 45.8k |
+
+Current build per uptime p = p × 46.2k + (1−p) × 38.5k.
+
+**Verdict:** even with Shock almost always up, Stag only ties the current build on a boss. At realistic uptime it loses 15–30%. The stampede is a clear tool, not a boss tool. Stag is dead as a boss build; the earlier "~1.7×" assumed 4 stags hit and 4 Arcs per cycle, and both were wrong.
