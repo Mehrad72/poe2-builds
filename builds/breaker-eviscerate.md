@@ -1,5 +1,5 @@
 # Breaker Eviscerate (3 weapon sets: mace breaks, sword kills, thrower for Conduit)
-Status: idea (cheap test possible now, before Lab 3)
+Status: testing — **user in-game report 2026-12-12: Eviscerate 35k on an armour-broken boss vs 19k unbroken (×1.84).** Above ×1.5 → armour removal and/or the rune add ~×1.23. Not yet known whether Sunder was used. With Heavy Swing (×1.12) + 20% quality (×1.42): 35k × 1.59 ≈ **56k**, above 53k Slash + Conduit.
 Core loop: 2H mace Armour Breaker → Fully Broken Armour → Sunder → Sundered Armour → swap to sword → Rending Dash → Eviscerate into a target taking +50% phys.
 Ascendancy (8 pts): have Lessons in War → Brinerot, Lightning Strikes, The Storm Lord, Attack Speed (4). Lab 3: Passive Points → Manifold Master (2). Lab 4: Deadly Current (1) + Tsoatha's Blessing (1).
 Weapon sets / masteries: set 1 Saw Blade 2H sword (Conviction) / set 2 2H mace (Ruin) / set 3 thrown weapon for the Conduit (Bombardment).
@@ -44,6 +44,7 @@ The Conduit combo barely gains from the break: Charged Slash converts 75% to lig
 
 ## Hand math
 Basis: 19k Eviscerate (user in-game test, 2026-12-11; unit unknown: DPS or total).
+
 | Step | Mult | Running |
 |---|---|---|
 | Start | — | 19k |
@@ -52,6 +53,7 @@ Basis: 19k Eviscerate (user in-game test, 2026-12-11; unit unknown: DPS or total
 | 20% quality (9 → 12 Strikes) | ×1.42 | 45k |
 | Rune 40% FBA effect, if it carries | ×1.13 (1.7/1.5) | 51k |
 | Armour negated | ? | ? |
+
 Beats 53k only if armour removal is big or the rune works. Test before committing.
 
 ## Open questions
