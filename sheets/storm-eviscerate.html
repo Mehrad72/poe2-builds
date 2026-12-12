@@ -223,7 +223,7 @@ a{color:var(--s2)}
 {
 const S1='var(--s1)',S2='var(--s2)',SP='var(--sp)';
 const ladder=[
-  {lv:'Lv 1',lvl:'gem tier 1',nm:'Charged Slash',t:'Shocking slash. Fires lightning projectiles only from Ready Stance (in-game text).'},
+  {lv:'Lv 1',lvl:'gem tier 1',nm:'Charged Slash',t:'Strike (in-game). Shocking slash; from Ready Stance it fires 5 chaining projectiles instead.'},
   {lv:'T5',lvl:'gem tier 5 · CD 4.9 s at gem lvl 5',nm:'Rending Dash',t:'Kill = Frenzy: 1 / 2 / 3 by rarity. Culls. Keeps Ready Stance.'},
   {lv:'Lv 22',lvl:'gem tier 7 · 41 Dex',nm:"Sniper's Mark",t:'Boss Frenzy, no parry: mark it, crit it, get 3 Frenzy. 6 s cooldown.'},
   {lv:'Lv 26',lvl:'gem tier 8 · 48 Dex',nm:'Combat Frenzy',t:'30 Spirit. Frenzy when you Electrocute.'},
@@ -235,8 +235,8 @@ const skills=[
   {c:S1,nm:'Eviscerate',meta:'Set 1 · boss + pack nuke',sup:['Brutality II','Close Combat II','Heightened Charges','Perpetual Charge','Heft'],alt:['Dismember II (maps, swap for Heft)']},
   {c:S1,nm:"Sniper's Mark",meta:'Boss Frenzy · crit pops it: 1 / 2 / 3 Frenzy (normal-magic / rare / unique)',sup:['Charge Profusion I','Prolonged Duration I','Efficiency I']},
   {c:S1,nm:'Rending Dash',meta:'Set 1 · kill = 1 / 2 / 3 Frenzy, cull, keeps Ready Stance',sup:['Charge Profusion II','Second Wind','Cooldown Recovery II','Close Combat I','Dismember I']},
-  {c:S1,nm:'Bloodied Blade',meta:'Set 1 · Ready Stance key · eats a Frenzy, so hold it right after Eviscerate when you have 0',sup:[]},
-  {c:S1,nm:'Charged Slash',meta:'Set 1 · filler, clear · projectiles need Ready Stance',sup:['Chain II','Innervate','Static Shocks','Rapid Attacks II','Living Lightning II']},
+  {c:S1,nm:'Bloodied Blade',meta:'Before Lab 2 only · Ready Stance key · eats a Frenzy, so hold it right after Eviscerate. Drop it after Lab 2.',sup:[]},
+  {c:S1,nm:'Charged Slash',meta:'Set 1 · Strike · base slash Shocks · Ready Stance spin + projectiles cannot Shock',sup:['Innervate','Static Shocks','Rapid Attacks II','Living Lightning II','Chain II'],alt:['Lightning Attunement (swap in for Chain II after Lab 2, text not checked)']},
   {c:S1,nm:'Parry + Engage',meta:'Backup Frenzy · Parry comes from the Flourished Longsword · Engage on a Parried enemy = 1 Frenzy',sup:[]},
   {c:S2,nm:'Conduit of the Stormy Seas',meta:'Set 2 · from Lab 1 (Brinerot), no gem to find',sup:['Elemental Penetration','Prolonged Electrocution','Chain'],open:2},
   {c:SP,nm:'Combat Frenzy',meta:'Spirit 30',sup:['Charge Profusion I','Vitality']},
@@ -282,7 +282,7 @@ const labs=[
 ];
 document.getElementById('labs').innerHTML=labs.map(l=>`<div class="lab"><div class="n">${l.n}</div><h3>${l.h}</h3><p>${l.p}</p></div>`).join('');
 
-const boss=['Swap to set 2, throw Conduit on the boss (two with Deadly Current).','Swap back to set 1.',"Sniper's Mark on the boss. Hit it until a crit pops the mark: 3 Frenzy.",'Intimidate, if you use it.','Eviscerate: 9 Strikes from 3 Frenzy, each inside the Conduit fires Arcs.','Now hold Bloodied Blade: 0 Frenzy left to eat, so you get Ready Stance for free.','Charged Slash until the mark is back (6 s). Rending Dash adds or a low-life boss for cull + Frenzy. Recast Conduit every 6 s or after 10 hits.'];
+const boss=['Swap to set 2, throw Conduit on the boss (two with Deadly Current).','Swap back to set 1.',"Sniper's Mark on the boss. Hit it until a crit pops the mark: 3 Frenzy.",'Intimidate, if you use it.','Eviscerate: 9 Strikes from 3 Frenzy, each inside the Conduit fires Arcs.','Before Lab 2: hold Bloodied Blade now (0 Frenzy left) for Ready Stance. After Lab 2: skip it, plain Charged Slash Strikes fire Arcs and Shock.','Charged Slash until the mark is back (6 s). Rending Dash adds or a low-life boss for cull + Frenzy. Recast Conduit every 6 s or after 10 hits.'];
 const maps=['Charged Slash from Ready Stance to open. Its projectiles through the Conduit fire Arcs; Ruin adds splash.','Rending Dash into a rare.','Eviscerate through the pack. Kills add Strikes; Dismember II makes chunks.','Repeat. The Conduit lasts 30 s, so drop it in big rooms only.'];
 document.getElementById('boss').innerHTML=boss.map(x=>`<li><span>${x}</span></li>`).join('');
 document.getElementById('maps').innerHTML=maps.map(x=>`<li><span>${x}</span></li>`).join('');
@@ -303,7 +303,8 @@ const checks=[
   ["Sniper's Mark",'Works in game (your report). Done.'],
   ['Parry sword base','Done: Flourished Longsword grants Parry.'],
   ['Does Bloodied Blade eat Frenzy?','Yes (your test). Use it only at 0 Frenzy, right after Eviscerate.'],
-  ['Charged Slash tags','Alt-hover: is it a Strike? If yes, Lightning Strikes gives Arcs without Ready Stance after Lab 2.'],
+  ['Charged Slash tags','Done: it is a Strike. After Lab 2 no Ready Stance needed.'],
+  ['Support Gem Capacity','Your tooltips show it faintly (Str 7/10, Int 1/2). Hover it and send me what it says.'],
   ['Does Charged Slash end Ready Stance?','One projectile volley per stance, or many?'],
   ['Your main sword','Done: Chimeric Beak and Glyph Stinger, both fine.']
 ];
