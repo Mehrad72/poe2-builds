@@ -341,7 +341,7 @@ Redux note: the MCP tools have no weapon-set allocation (alloc_node is main tree
 Boss loop: Sniper's Mark → crit → 3 Frenzy → Eviscerate → Slash; recast Mark on cooldown. ~1 Eviscerate per 6 s keeps Frenzied Bear (8 s) on.
 Gem change: Sniper's Mark Charge Profusion I → **Cooldown Recovery II** (6 s → ~4.3 s; Profusion does nothing on a Unique, 3 = max Frenzy). Rending Dash keeps CDR II for clear (kills → Frenzy).
 
-## Giant's Blood? (2026-12-12) — verdict: no
+## Giant's Blood? (2026-12-12) — verdict: maybe, if Charged Slash is your main damage (corrected same day)
 Node text (Redux, Giant's Blood 32349, path 9 points from the tuned tree): "You can wield Two-Handed Axes, Maces and Swords in one hand" / "Triple Attribute requirements of Martial Weapons" / "Inherent Life granted by Strength is halved".
 Ascendancy reductions (Redux text): Manifold Master "Martial Weapons have 20% reduced Attribute Requirements"; Vaal Artefacts (1718) "30% reduced", but it costs 5 ascendancy points and only 4 are left after Lessons in War → can't have it with Deadly Current + Manifold.
 Attribute math, Saw Blade 44 Str / 32 Dex (Redux item):
@@ -353,9 +353,22 @@ Redux test (level 63, tuned spec, second Saw Blade copy in Weapon 2, rolled back
 | Life | 1348 | 1237 (path) → 1254 with 2nd blade's +17 Str |
 | Brinerot Arc | 1320 | 1310 |
 | Eviscerate (Strikes not calculated) | 1049 | 1038 |
-| Charged Slash TotalDPS / CombinedDPS | 1587 / 871 | 2203 / 604 |
-- Arc = boss damage, "dealt by your thrown weapon" → dual wield gives nothing.
-- Charged Slash: Redux disagrees with itself (+39% Total, −31% Combined). Not sure which is right.
-- Cost: 9 points, −111 life at 63 (halved Str life), and a second big sword to keep.
-Better use of 9 points: the map-target nodes (Brinerot Ferocity / Mutewind Agility res + armour, Lightning Rod).
-Re-check only if a Slash-only setup (no Conduit) becomes the plan.
+| Charged Slash DPS (TotalDPS) | 1587 | **2203 (+39%)** |
+- **Correction:** for Charged Slash, Redux "CombinedDPS" = average damage per hit (sidebar "Average Damage"), not DPS. TotalDPS = per hit × attacks per second = real DPS. Two blades = both hit, each with 30% less (skill text) → +39% DPS. The 2H damage nodes still apply (both are 2H swords).
+- Readied Spin (Charged Slash from Ready Stance) "Performs 2 additional Hits while Dual Wielding (not calculated)" with 20% less damage → 3 × 0.8 = 2.4 hits per spin vs 1 `hand math` → bigger gain there, Redux misses it.
+- Arc: flat (1310 vs 1320). Eviscerate: flat in Redux (Strikes not calculated).
+- Cost: 9 points, −111 life at 63 (halved Str life), a second big 2H sword.
+- Grim Bane is a **2H** sword (Flourished Longsword = Two Hand Sword base in Redux), not 1H → you already own a second 2H. Saw Blade + Grim Bane in set 1 = free test in game. What then throws the Conduit (set 2 empty?) is `unverified`.
+Verdict: real gain if Slash does most of your damage. If Arcs do most of it, the 9 points go further on the map-target nodes (Brinerot Ferocity / Mutewind Agility, Lightning Rod).
+
+## Two one-handers for Charged Slash? (2026-12-12) — verdict: no
+Test: level 60, tuned spec, matched crafted rares (same mods, mid rolls, ilvl 60, no runes): 2H Regalia Longsword vs 2× 1H Falchion (craft_rare, rolled back after).
+| Redux DPS | 2H Regalia | 2× 1H Falchion |
+|---|---|---|
+| Charged Slash (TotalDPS) | 5056 | 3233 (−36%) |
+| Brinerot Arc | 4075 | 1913 (−53%) |
+| Eviscerate | 4228 | 1444 (−66%) |
+Why: your tree has **155% increased damage with Two Handed Weapons** (9× Two Handed Damage 10% + Overwhelm 25% + Singular Purpose 40% = 11 points). Calcs "MH Total Increased": 247% with the 2H, 92% dual-wielding.
+Weapon-only hand math (strip the increases): per hit 1H = 504 vs 2H = 686 → 0.735. Dual per second = 2 hits × 0.7 × 0.735 × (2.38 / 2.12 attacks per second) = **1.16 → +16% on equal tree damage**.
+To get that you'd respec 11 points into the 1H/dual cluster (One Handed Damage 10%, Coated Arms 25%, Impair 25%, Dual Wielding Damage 10%, Blade Flurry 8% speed; path cost 1–5 from your tree). That also cuts Arc and Eviscerate, and Grim Bane (2H, thrown Conduit weapon) loses its 2H nodes.
+Better route to dual Slash hits: Giant's Blood with two 2H swords (above), which keeps the 2H nodes.
