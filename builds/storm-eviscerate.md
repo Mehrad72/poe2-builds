@@ -48,16 +48,32 @@ CD 6 s · Conduit hit 10× · 30 s · Living Bolt 40% · **Brinerot Arc 187%, 5 
 | 2 open | — | Fill at launch: any "more lightning / more attack damage" support that lists Brinerot Arc. |
 
 ### Charged Slash — filler, clear, Arc feeder (set 1)
+**In-game tooltip (user screenshot, 2026-12-11):** 10 mana · attack time 0.59 s · "Slash in front of you, dealing Shocking Hits and firing Lightning Projectiles **if used from Ready Stance**."
+→ No projectiles outside Ready Stance. Brinerot Arcs from projectiles need Ready Stance; after Lab 2, Lightning Strikes triggers Arcs from the Strike itself (vaal.tools tags it Strike, `unverified` in game). How to enter Ready Stance with this skill: not known (datamine "Readied Spin" hints at holding the key).
 203%, Strike, 75% phys → lightning, projectiles 187% chain 3, 325% more Shock chance. T1 (vaal.tools).
 GGG rec: Lightning Attunement, Chain I/II, Innervate, Elemental Armament II, Living Lightning I/II, Magnified Area II, Fork, Static Shocks, Rapid Attacks II, Close Combat II, Rage III, Culling Strike II.
 Pick: **Chain II, Innervate, Static Shocks, Rapid Attacks II, Living Lightning II**. No Brutality here (75% conversion).
 Static Shocks now also works on Electrocute (patch notes, support section). Innervate: lightning buff on Shock/Electrocute kills (granted-skills §3; patch notes say it needs Killing Blows). Storm Lord feeds both.
 
-### Rending Dash — Frenzy battery (set 1)
-CD 4.1 s · 217% · consumes target's Blood Loss · grants Frenzy 1 / 2 / 3 (normal-magic / rare / unique).
+### Rending Dash — Frenzy on kill + cull (set 1)
+**In-game tooltip (user screenshot, 2026-12-11, gem level 2):** 39 mana · attack time 0.81 s · **cooldown 9.60 s** · "Dash through a target, inflicting extra harm to enemies with Wind Blades or Blood Loss and Culling enemies with low enough Life. **Grants a Frenzy Charge on kill.**"
+→ Frenzy only on a kill. On a healthy boss it gives nothing. Datamine "1 / 2 / 3 by rarity" is probably the on-kill amount (`unverified`). Datamine CD 4.1 s vs in-game 9.6 s at gem level 2: check at higher gem level.
+Boss Frenzy now = Combat Frenzy (Electrocute, ~1 per 6.1 s) + Savagery 20% + add kills + cull. Fix if too slow: Defensive Styles → Bait and Switch (Frenzy on Deflect), 4 ascendancy points (`notes/master-at-arms-nodes.md`).
+Old datamine line: CD 4.1 s · 217% · consumes target's Blood Loss · grants Frenzy 1 / 2 / 3 (normal-magic / rare / unique).
 GGG rec: Magnified Area I, Opening Move, Dismember I, Momentum, Second Wind I-III, Sharpened Blades, Close Combat I, Cooldown Recovery I/II, Dismember II, Rapid Attacks II, Life Leech III, Charge Profusion II.
 Pick: **Charge Profusion II, Second Wind (more uses), Cooldown Recovery II, Close Combat I, Dismember I**.
 Charge Profusion I text: 30% chance to grant an additional Charge (II not pulled).
+
+### Sniper's Mark — boss Frenzy without parry (added 2026-12-11)
+poe2db /us/Snipers_Mark: Mark · T7 · CD 6.00 s · 33-79 mana · gem L7 needs char 22, 41 Dex · mark lasts 8 s, 1 target.
+"The next Critical Hit the target receives Activates the Mark, Consuming it to deal extra damage and grant you a Frenzy Charge" · normal/magic 1, **rare 2, unique 3** (1.0.0 change, version history on poe2db).
+Why: in-game Rending Dash = Frenzy on kill only (see above), and the user can't parry on single target. 3 Frenzy per 6 s on a boss = full 9-Strike Eviscerate every mark.
+Supports: Charge Profusion I (GGG rec), Prolonged Duration I (more time to land a crit), Efficiency I.
+Risk: needs a crit on the marked target. No crit nodes in the tree yet. `unverified`: how fast it pops at base crit.
+**User in-game report (2026-12-11):** Sniper's Mark works and fixes boss Frenzy.
+**Backup Frenzy (user found, 2026-12-11):** a 2H sword base that grants a parry skill. Parry → Engage (consumes Parried → 1-3 Frenzy, datamine) or Bloodied Blade Blood Stance. Base name not logged yet. Use only if Sniper's Mark stops being enough.
+
+**Ready Stance (user, 2026-12-11):** holding Bloodied Blade gives Ready Stance (in-game tooltip: "Holding down the Skill places you in Ready Stance, or Blood Stance if it Consumed Parried or expended a Frenzy Charge"). That enables Charged Slash projectiles.
 
 ### Combat Frenzy — 30 Spirit (persistent)
 Frenzy Charge when you Freeze, **Electrocute** or Pin, max once per 6.1 s at L20 (poe2db). Storm Lord → Arc lightning builds Electrocute → free Frenzy.
@@ -74,6 +90,18 @@ CD 8 s, empowers 1 attack per 10 enemy Power (max 50), empowered attacks Trigger
 | Combat Frenzy | 30 | Electrocute gives Frenzy. |
 | Herald of Thunder | 30 (poe2db) | Killing a Shocked enemy with an attack makes your next 2-3 attack hits release bolts. Arcs shock. |
 | Herald of Ash | 30 (Redux, pre-1.0 data) | Overkill → ignite explosion: pack clear. Swap it for Intimidate support or a meta gem if something better shows up. |
+
+## In-game tooltips (user screenshots, 2026-12-11) — beat the datamine above
+| Skill / item | In-game text that matters | Changes |
+|---|---|---|
+| Rending Dash (L5→6) | CD 4.90 → 4.80 s · 86 → 93% · 90% attack speed · "Can be used in Ready Stance without breaking the stance." · "Each enemy killed by this dash grants a Frenzy Charge": normal/magic 1, rare 2, unique 3 · Culling Strike · Blood Loss consumed 35 → 36% | Rarity Frenzy is on kill. CD drops with gem level (9.60 s at the earlier low-level screenshot). Keeps Ready Stance → Charged Slash projectiles still fire after a dash. |
+| Engage (L4) | 15 mana · 79% · "Consumes Parried on Hit to grant 1 Frenzy Charge" · usable while using other skills (interrupt) | 1 Frenzy per parry, not 1-3 (datamine). Backup boss Frenzy. |
+| Flourished Longsword (user's rare: Honed … of the Boxer) | 2H · 57-81 phys · 5% crit · 1.20 APS · req L33, 39 Str, 29 Dex · **Grants Skill: Parry** · adds 12-21 phys · 45% stun buildup | Parry source for Engage. Use in set 1 if it's the best sword, so Parry is always there. |
+| Bloodied Blade (L6-7) | Hold → Ready Stance, or Blood Stance if it consumed Parried or expended a Frenzy Charge | User's Ready Stance key. `unverified`: does it spend Frenzy on its own? |
+| Sand Scour (L6) | "Consumes a Frenzy Charge if possible" · interrupt · hold → Ready Stance | Eats Frenzy → skip. |
+| Echoing Strikes (L9) | Spell · CD 11.20 s · "Consume all Frenzy Charges" · 1 afterimage + 1 per Frenzy | Fights Eviscerate for Frenzy → skip. |
+| Gladiator's Prowess (L9) | Requires Dual Swords | Not for a 2H build → skip. |
+| Blade Conduit (L9) | Attack · AoE, Lightning, Duration, Nova · CD 6.00 s · 65% attack speed · **219%** · 100% phys → lightning · 3 m nova + Shocked Ground 4 s | Not Strike / Projectile → no Arcs. Idea `unverified`: Shocked Ground + Coursing Energy (5 pts, "Lightning Damage from Hits against enemies on Shocked Ground Contributes to Electrocution Buildup") → more Combat Frenzy. |
 
 ## Gameplay loop
 **Boss (every ~4.1 s):** set 2 → Conduit on the boss (2 Conduits with Deadly Current) → set 1 → Rending Dash (3 Frenzy on unique) → [Intimidate] → Eviscerate (9 Strikes, each Strike in the Conduit radius triggers Arc) → Charged Slash until Dash is back. Recast Conduit every 6 s or when hit 10 times.

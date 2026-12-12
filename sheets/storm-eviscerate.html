@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storm Eviscerate build sheet</title>
+<meta name="claude:search" content="A one-page build sheet for a Path of Exile 2 Duelist Master at Arms melee build called Storm Eviscerate. It lists the skill gems and supports to collect, the three weapon sets and their passive points, ascendancy order, main tree notables, spirit, and the boss and map rotation. Dark stormy-sea look with gem socket rows, like an in-game loadout card or cheat sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1b21;--deep:#06131a;--panel:#11303a;--line:#1f4652;--ink:#e7eff1;--dim:#9db6bd;--bolt:#f4ec7a;--sea:#3fb8a9;--s1:#f4ec7a;--s2:#5fc6f0;--sp:#c9a2e8;--warn:#ff8a6b}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px);color:var(--ink)}
+h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+h3{margin:0 0 6px;font-size:18px}
+p{margin:0 0 10px;max-width:70ch}
+.sub{color:var(--dim);font-size:17px;margin-top:10px}
+.hero{background:radial-gradient(120% 90% at 85% 0%,#17414c 0%,var(--bg) 60%),var(--bg);position:relative;overflow:hidden}
+.hero svg.storm{position:absolute;right:-40px;top:-10px;width:min(520px,60vw);height:auto;opacity:.55;pointer-events:none}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:6px max(5vw,16px);white-space:nowrap}
+nav a{color:var(--dim);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;flex:none}
+nav a:hover,nav a:focus-visible{color:var(--bolt);background:var(--panel);outline:none}
+.scroll{overflow-x:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:1px solid var(--line);background:#0f2a33;border-radius:999px;padding:5px 12px;font-size:14px;color:var(--dim)}
+.chip b{color:var(--ink)}
+/* gem ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:26px;position:relative}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 16px;position:relative}
+.step .lv{font-family:Cinzel,serif;font-size:30px;color:var(--bolt);line-height:1}
+.step .lvl{font-size:13px;color:var(--dim)}
+.step h3{margin-top:10px;font-size:19px}
+.step p{font-size:15px;color:var(--dim);margin:0}
+.step.now{border-color:var(--bolt);box-shadow:0 0 0 1px var(--bolt) inset}
+@media(max-width:760px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* skill rows */
+.skills{display:grid;gap:12px;margin-top:18px}
+.sk{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:14px 16px}
+.sk .nm{font-weight:700;font-size:18px}
+.sk .meta{font-size:14px;color:var(--dim)}
+.sockets{display:flex;flex-wrap:wrap;gap:8px}
+.sock{display:flex;align-items:center;gap:8px;background:#0b222a;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:15px}
+.sock i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--c) 40%,#0004 100%);flex:none}
+.sock.alt{border-style:dashed;color:var(--dim)}
+.sock.open{color:var(--dim);font-style:italic}
+@media(max-width:640px){.sk{grid-template-columns:minmax(0,1fr)}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--dim);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+/* sets */
+.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:900px){.sets{grid-template-columns:minmax(0,1fr)}}
+.set{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;border-top:4px solid var(--c)}
+.set .tag{font-family:Cinzel,serif;color:var(--c);font-size:15px}
+.set h3{font-size:21px;margin:4px 0 2px}
+.set .ms{font-size:14px;color:var(--dim);margin-bottom:12px}
+.row{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);align-items:baseline}
+.row .pt{font-family:Cinzel,serif;color:var(--c);font-size:18px;text-align:right}
+.row small{display:block;color:var(--dim);font-size:14px}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0 12px;background:#0b222a}
+.bar span{background:var(--c);border-right:2px solid var(--panel)}
+.total{font-size:14px;color:var(--dim)}
+/* asc */
+.labs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:760px){.labs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.lab .n{font-family:Cinzel,serif;color:var(--sea);font-size:14px}
+.lab h3{font-size:17px;margin:4px 0}
+.lab p{font-size:14px;color:var(--dim);margin:0}
+/* two col */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:18px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.tags span{background:#0b222a;border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:15px}
+.tags.hot span{border-color:#6b6630;color:var(--bolt)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat .v{font-family:Cinzel,serif;font-size:clamp(24px,3vw,30px);color:var(--ink)}
+.stat .k{font-size:13px;color:var(--dim)}
+.spirit{margin-top:8px}
+.spirit .sbar{display:flex;height:30px;border-radius:8px;overflow:hidden;background:#0b222a;border:1px solid var(--line)}
+.spirit .sbar span{background:var(--sp);color:#1a1027;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;border-right:2px solid var(--panel);white-space:nowrap;overflow:hidden}
+.spirit .sbar span.free{background:transparent;color:var(--dim)}
+ol.rot{list-style:none;padding:0;margin:8px 0 0;counter-reset:r}
+ol.rot li{counter-increment:r;display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+ol.rot li::before{content:counter(r);font-family:Cinzel,serif;color:var(--bolt);text-align:right}
+.need{background:var(--deep)}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:700px){.checks{grid-template-columns:minmax(0,1fr)}}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--bolt);margin-top:2px;flex:none}
+.check:has(input:checked){opacity:.55}
+.check:has(input:checked) b{text-decoration:line-through}
+.check small{display:block;color:var(--dim);font-size:14px}
+.warn{color:var(--warn)}
+footer{color:var(--dim);font-size:14px}
+a{color:var(--s2)}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <svg class="storm" viewBox="0 0 520 360" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ec7a"/><stop offset="1" stop-color="#5fc6f0"/></linearGradient></defs>
+    <path d="M300 0 L250 120 L300 118 L210 260 L262 256 L190 360" fill="none" stroke="url(#g)" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M250 120 L180 170 M300 118 L380 190 L360 240 M210 260 L140 300" fill="none" stroke="#5fc6f0" stroke-width="2.5" stroke-linejoin="round" opacity=".8"/>
+    <path d="M0 300 C80 270 140 330 230 300 S380 260 520 300 L520 360 L0 360Z" fill="#0d2c34"/>
+    <path d="M0 325 C90 300 170 350 260 322 S400 300 520 330 L520 360 L0 360Z" fill="#081d23"/>
+  </svg>
+  <div class="wrap" style="position:relative">
+    <h1>Storm Eviscerate</h1>
+    <p class="sub">Duelist · Master at Arms · melee with thrown-Conduit Arcs.<br>Get Frenzy → Eviscerate inside the Conduit → every Strike fires Arcs → Arcs Electrocute → Electrocute gives Frenzy.</p>
+    <div class="chips">
+      <span class="chip">Redux file: <b>P1 Storm Eviscerate</b></span>
+      <span class="chip">Main tree: <b>108 points</b></span>
+      <span class="chip">Weapon sets: <b>30 points each</b></span>
+    </div>
+
+    <div class="ladder" id="ladder"></div>
+  </div>
+</header>
+
+<nav><div class="scroll">
+  <a href="#gems">Gems</a><a href="#sets">Weapon sets</a><a href="#asc">Ascendancy</a><a href="#tree">Tree &amp; spirit</a><a href="#play">How to play</a><a href="#other">Other skills</a><a href="#need">What I need from you</a>
+</div></nav>
+
+<section class="band" id="gems"><div class="wrap">
+  <h2>Gems and supports</h2>
+  <p class="sub">5 supports per skill. Dashed = swap-in option.</p>
+  <div class="legend"><span style="--c:var(--s1)">Weapon set 1 (sword)</span><span style="--c:var(--s2)">Weapon set 2 (throw)</span><span style="--c:var(--sp)">Spirit / buffs</span></div>
+  <div class="skills" id="skills"></div>
+</div></section>
+
+<section class="band" id="sets" style="background:var(--deep)"><div class="wrap">
+  <h2>Weapon sets</h2>
+  <p class="sub">In Redux: switch the tree tab to <b>Main + Weapon Set 1</b> or <b>Main + Weapon Set 2</b> to see the exact nodes.</p>
+  <div class="sets" id="setcards"></div>
+</div></section>
+
+<section class="band" id="asc"><div class="wrap">
+  <h2>Ascendancy order</h2>
+  <div class="labs" id="labs"></div>
+</div></section>
+
+<section class="band" id="tree" style="background:var(--deep)"><div class="wrap">
+  <h2>Main tree and spirit</h2>
+  <div class="two">
+    <div class="box">
+      <h3>Damage and Frenzy notables</h3>
+      <div class="tags hot"><span>Savagery</span><span>The Frenzied Bear</span><span>Overwhelm</span><span>Singular Purpose</span><span>Armed to the Teeth</span><span>Brutal</span><span>Guts and Glory</span><span>Prolonged Assault</span><span>Primal Sundering</span><span>Thunderstruck</span></div>
+      <h3>Defense notables</h3>
+      <div class="tags"><span>Effortless Grace</span><span>Backup Plan</span><span>Relentless</span><span>Saqawal's Hide</span><span>Saqawal's Talon</span><span>Afterimage</span><span>Catlike Agility</span><span>Sturdy Metal</span><span>Defiance</span><span>Knight of Izaro</span></div>
+      <h3>Redux defense (placeholder gear)</h3>
+      <div class="stats">
+        <div class="stat"><div class="v">3,969</div><div class="k">Life</div></div>
+        <div class="stat"><div class="v">9,683</div><div class="k">Armour</div></div>
+        <div class="stat"><div class="v">9,433</div><div class="k">Evasion</div></div>
+        <div class="stat"><div class="v">33,811</div><div class="k">EHP</div></div>
+      </div>
+      <p class="sub" style="font-size:14px">All resistances 75%. Weak spot: big physical slams.</p>
+    </div>
+    <div class="box">
+      <h3>Spirit: 90 of 100</h3>
+      <div class="spirit"><div class="sbar">
+        <span style="width:30%">Combat Frenzy 30</span><span style="width:30%">Herald of Thunder 30</span><span style="width:30%">Herald of Ash 30</span><span class="free" style="width:10%">10</span>
+      </div></div>
+      <ol class="rot">
+        <li><span><b>Combat Frenzy</b>: Frenzy Charge when you Electrocute. Arcs Electrocute, so this keeps Eviscerate fed.</span></li>
+        <li><span><b>Herald of Thunder</b>: kill a Shocked enemy with an attack → your next attack hits release bolts.</span></li>
+        <li><span><b>Herald of Ash</b>: overkill becomes ignite explosions for pack clear. First to drop if something better shows up.</span></li>
+      </ol>
+      <h3 style="margin-top:16px">Gear that matters</h3>
+      <ol class="rot">
+        <li><span><b>Two big 2H swords.</b> Physical damage %, flat physical, attack speed.</span></li>
+        <li><span><b>Mana leech on a ring.</b> Eviscerate costs 85 mana before support multipliers.</span></li>
+        <li><span><b>Flat lightning on the throw weapon</b> only if you take Tsoatha's Blessing.</span></li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="play"><div class="wrap">
+  <h2>How to play</h2>
+  <div class="two">
+    <div class="box"><h3>Boss</h3><ol class="rot" id="boss"></ol><p class="sub" style="font-size:14px;margin-top:10px"><span class="warn">Boss Frenzy:</span> Sniper's Mark 3 per 6 s + Combat Frenzy 1 per ~6 s (Electrocute, after Lab 2) + Savagery 20% extra. Rending Dash gives Frenzy only on a kill. Sniper's Mark confirmed working in game. Backups: Parry (Flourished Longsword) + Engage = 1 Frenzy per parry, or Bait and Switch (4 ascendancy points).</p></div>
+    <div class="box"><h3>Maps</h3><ol class="rot" id="maps"></ol></div>
+  </div>
+</div></section>
+
+<section class="band" id="other" style="background:var(--deep)"><div class="wrap">
+  <h2>Other sword skills checked</h2>
+  <p class="sub">From your in-game tooltips.</p>
+  <div class="two">
+    <div class="box"><h3>Maybe</h3><ol class="rot">
+      <li><span><b>Blade Conduit</b>: 219% lightning nova at gem level 9, 6 s cooldown, leaves Shocked Ground. Not a Strike or projectile, so no Arcs. But Shocked Ground feeds Herald of Thunder, and Coursing Energy (5 points) turns it into Electrocute for Combat Frenzy. Idea, not tested.</span></li>
+    </ol></div>
+    <div class="box"><h3>Skip</h3><ol class="rot">
+      <li><span><b>Echoing Strikes</b>: consumes all Frenzy. Fights Eviscerate.</span></li>
+      <li><span><b>Sand Scour</b>: eats a Frenzy if it can. Bloodied Blade is the better Ready Stance key.</span></li>
+      <li><span><b>Gladiator’s Prowess</b>: dual swords only. We use a 2H sword.</span></li>
+    </ol></div>
+  </div>
+</div></section>
+
+<section class="band need" id="need"><div class="wrap">
+  <h2>What I need from you later</h2>
+  <p class="sub">Tick as you go. Send me the answers when you have them.</p>
+  <div class="checks" id="checks"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  Skill numbers are datamine (poe2db / vaal.tools, 2026-12-12) until checked in game. 30 points per weapon set is your ruling, not confirmed in game. Redux shows only 24 per set and has no Eviscerate yet, so ignore its DPS.
+</div></footer>
+
+<script>
+{
+const S1='var(--s1)',S2='var(--s2)',SP='var(--sp)';
+const ladder=[
+  {lv:'Lv 1',lvl:'gem tier 1',nm:'Charged Slash',t:'Shocking slash. Fires lightning projectiles only from Ready Stance (in-game text).'},
+  {lv:'T5',lvl:'gem tier 5 · CD 4.9 s at gem lvl 5',nm:'Rending Dash',t:'Kill = Frenzy: 1 / 2 / 3 by rarity. Culls. Keeps Ready Stance.'},
+  {lv:'Lv 22',lvl:'gem tier 7 · 41 Dex',nm:"Sniper's Mark",t:'Boss Frenzy, no parry: mark it, crit it, get 3 Frenzy. 6 s cooldown.'},
+  {lv:'Lv 26',lvl:'gem tier 8 · 48 Dex',nm:'Combat Frenzy',t:'30 Spirit. Frenzy when you Electrocute.'},
+  {lv:'Lv 41',lvl:'gem tier 11',nm:'Eviscerate',t:'The nuke. Full loop online from here.'}
+];
+document.getElementById('ladder').innerHTML=ladder.map((s,i)=>`<div class="step${i==4?' now':''}"><div class="lv">${s.lv}</div><div class="lvl">${s.lvl}</div><h3>${s.nm}</h3><p>${s.t}</p></div>`).join('');
+
+const skills=[
+  {c:S1,nm:'Eviscerate',meta:'Set 1 · boss + pack nuke',sup:['Brutality II','Close Combat II','Heightened Charges','Perpetual Charge','Heft'],alt:['Dismember II (maps, swap for Heft)']},
+  {c:S1,nm:"Sniper's Mark",meta:'Boss Frenzy · crit pops it: 1 / 2 / 3 Frenzy (normal-magic / rare / unique)',sup:['Charge Profusion I','Prolonged Duration I','Efficiency I']},
+  {c:S1,nm:'Rending Dash',meta:'Set 1 · kill = 1 / 2 / 3 Frenzy, cull, keeps Ready Stance',sup:['Charge Profusion II','Second Wind','Cooldown Recovery II','Close Combat I','Dismember I']},
+  {c:S1,nm:'Bloodied Blade',meta:'Set 1 · hold the key for Ready Stance',sup:[]},
+  {c:S1,nm:'Charged Slash',meta:'Set 1 · filler, clear · projectiles need Ready Stance',sup:['Chain II','Innervate','Static Shocks','Rapid Attacks II','Living Lightning II']},
+  {c:S1,nm:'Parry + Engage',meta:'Backup Frenzy · Parry comes from the Flourished Longsword · Engage on a Parried enemy = 1 Frenzy',sup:[]},
+  {c:S2,nm:'Conduit of the Stormy Seas',meta:'Set 2 · from Lab 1 (Brinerot), no gem to find',sup:['Elemental Penetration','Prolonged Electrocution','Chain'],open:2},
+  {c:SP,nm:'Combat Frenzy',meta:'Spirit 30',sup:['Charge Profusion I','Vitality']},
+  {c:SP,nm:'Herald of Thunder',meta:'Spirit 30',sup:[]},
+  {c:SP,nm:'Herald of Ash',meta:'Spirit 30',sup:[]},
+  {c:SP,nm:'Intimidate',meta:'Optional warcry, boss opener',sup:[]}
+];
+document.getElementById('skills').innerHTML=skills.map(s=>`<div class="sk" style="--c:${s.c}"><div><div class="nm">${s.nm}</div><div class="meta">${s.meta}</div></div><div class="sockets">${
+  s.sup.map(x=>`<span class="sock"><i></i>${x}</span>`).join('')+
+  (s.alt||[]).map(x=>`<span class="sock alt"><i></i>${x}</span>`).join('')+
+  (s.open?Array.from({length:s.open},()=>`<span class="sock open"><i style="opacity:.3"></i>open: any Brinerot Arc damage support</span>`).join(''):'')+
+  (!s.sup.length?'<span class="sock open">no supports needed</span>':'')
+}</div></div>`).join('');
+
+const sets=[
+  {c:S1,tag:'Weapon set 1',nm:'2H sword (main)',ms:'Mastery: Ruin. Strikes Splash, Glory on kill.',rows:[
+    [17,'Fervour + Electrocution','+1 max Frenzy Charge · Electrocuted enemies take 20% more damage. They share a path.'],
+    [2,'Smash','20% melee damage, 40% vs Heavy Stunned'],
+    [3,'Heavy Weaponry','15% melee damage, +15 Str'],
+    [3,'Flash Storm','30% Shock chance, 15% lightning penetration'],
+    [5,'Lightning Rod','30% chance lightning hits are Lucky. Path goes through Flash Storm.']]},
+  {c:S2,tag:'Weapon set 2',nm:'Throw weapon (Conduit)',ms:'Mastery: Bombardment. +50% chance to Chain.',rows:[
+    [17,'Fervour + Electrocution','Same as set 1, so swapping doesn’t drop your Frenzy charges.'],
+    [3,'Flash Storm','Lightning penetration for Arcs'],
+    [5,'Lightning Rod','Lucky lightning for Arcs'],
+    [1,'Colossal Weapon','12% attack area, +10 Str'],
+    [4,'Beef','+25 Str (life)']]},
+  {c:'var(--sea)',tag:'Weapon set 3',nm:'2nd 2H sword (boss)',ms:'Mastery: Conviction. Physical hits Lucky, Final Strikes twice.',rows:[
+    [30,'Copy set 1','Swap to it before Eviscerate on bosses. Optional. Redux can’t show set 3.']]}
+];
+document.getElementById('setcards').innerHTML=sets.map(s=>{
+  const tot=s.rows.reduce((a,r)=>a+r[0],0);
+  return `<div class="set" style="--c:${s.c}"><div class="tag">${s.tag}</div><h3>${s.nm}</h3><div class="ms">${s.ms}</div>
+  <div class="bar">${s.rows.map(r=>`<span style="width:${r[0]/30*100}%"></span>`).join('')}</div>
+  ${s.rows.map(r=>`<div class="row"><div class="pt">${r[0]}</div><div><b>${r[1]}</b><small>${r[2]}</small></div></div>`).join('')}
+  <div class="total">${tot} of 30 points</div></div>`}).join('');
+
+const labs=[
+  {n:'Lab 1 · 2 pts',h:'Attack Speed → Brinerot',p:'Pick Brinerot on Lessons in War. Gives Conduit of the Stormy Seas.'},
+  {n:'Lab 2 · 2 pts',h:'Lightning Strikes + The Storm Lord',p:'Strikes near the Conduit fire Arcs. Arc lightning builds Electrocute.'},
+  {n:'Lab 3 · 2 pts',h:'Passive Points → Manifold Master',p:'Third weapon set and a free mastery per set.'},
+  {n:'Lab 4 · 2 pts',h:'Deadly Current + Tsoatha’s Blessing',p:'Two Conduits, Arcs chain +1. Tsoatha only pays off with flat lightning on the throw weapon.'}
+];
+document.getElementById('labs').innerHTML=labs.map(l=>`<div class="lab"><div class="n">${l.n}</div><h3>${l.h}</h3><p>${l.p}</p></div>`).join('');
+
+const boss=['Swap to set 2, throw Conduit on the boss (two with Deadly Current).','Swap back to set 1.',"Sniper's Mark on the boss. Hit it until a crit pops the mark: 3 Frenzy.",'Intimidate, if you use it.','Eviscerate: 9 Strikes from 3 Frenzy, each inside the Conduit fires Arcs.','Charged Slash until the mark is back (6 s). Rending Dash adds or a low-life boss for cull + Frenzy. Recast Conduit every 6 s or after 10 hits.'];
+const maps=['Charged Slash from Ready Stance to open. Its projectiles through the Conduit fire Arcs; Ruin adds splash.','Rending Dash into a rare.','Eviscerate through the pack. Kills add Strikes; Dismember II makes chunks.','Repeat. The Conduit lasts 30 s, so drop it in big rooms only.'];
+document.getElementById('boss').innerHTML=boss.map(x=>`<li><span>${x}</span></li>`).join('');
+document.getElementById('maps').innerHTML=maps.map(x=>`<li><span>${x}</span></li>`).join('');
+
+const checks=[
+  ['Your level and act','So I can make a leveling tree in Redux.'],
+  ['Node tooltips','Exact text of Brinerot, Lightning Strikes, The Storm Lord, Manifold Master.'],
+  ['Do Arcs fire near the Conduit?','After Lab 1, hit near it with Charged Slash.'],
+  ['One Arc per Eviscerate Strike?','Or only one per use? This decides the whole build.'],
+  ['Do both Conduits fire?','After Lab 4, with Deadly Current.'],
+  ['Max Frenzy Charges','Your number with and without Fervour.'],
+  ['Same node in both weapon sets?','Can you put Fervour in set 1 and set 2 at once?'],
+  ['Mana problems','Does Eviscerate run you dry?'],
+  ['What kills you','Slams, ground effects, or something else.'],
+  ['Support sockets per gem','Is it 5 in game?'],
+  ['Rending Dash full stats','More Frenzy on rare/unique kills? Cooldown at a higher gem level?'],
+  ['Ready Stance','Done: hold Bloodied Blade. Rending Dash keeps the stance.'],
+  ["Sniper's Mark",'Works in game (your report). Done.'],
+  ['Parry sword base','Done: Flourished Longsword grants Parry.'],
+  ['Does Bloodied Blade eat Frenzy?','Hold it with charges up: do they drop? If yes, we need another Ready Stance key.'],
+  ['Your main sword','Damage, attack speed, crit. To compare with the Flourished Longsword.']
+];
+const KEY='se-checks';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const box=document.getElementById('checks');
+box.innerHTML=checks.map((c,i)=>`<label class="check" for="ck${i}"><input type="checkbox" id="ck${i}" ${saved['ck'+i]?'checked':''}><span><b>${c[0]}</b><small>${c[1]}</small></span></label>`).join('');
+box.addEventListener('change',e=>{saved[e.target.id]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(err){}});
+}
+</script>
+</body>
+</html>
