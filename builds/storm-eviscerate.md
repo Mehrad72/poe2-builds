@@ -109,7 +109,8 @@ CD 8 s, empowers 1 attack per 10 enemy Power (max 50), empowered attacks Trigger
 User's swords (2026-12-11, user: "my swords are fine"): Chimeric Beak (Rippled Longsword) 47-99 phys, 8-12 fire, 1-39 lightning, 8% crit, 1.41 APS · Glyph Stinger (Ritual Sword) 50-95 phys, 8-12 fire, 2-20 lightning, 6.15% crit, 1.20 APS, 5.22% phys leeched as mana.
 
 ## Gameplay loop
-**Boss (every ~4.1 s):** set 2 → Conduit on the boss (2 Conduits with Deadly Current) → set 1 → Rending Dash (3 Frenzy on unique) → [Intimidate] → Eviscerate (9 Strikes, each Strike in the Conduit radius triggers Arc) → Charged Slash until Dash is back. Recast Conduit every 6 s or when hit 10 times.
+**Boss, fixed 2026-12-11 (Eviscerate Strikes hit the Conduit, user in-game report):** Sniper's Mark → crit → 3 Frenzy → Eviscerate with **no Conduit out** → set 2, throw Conduit next to the boss → set 1, Charged Slash through it (projectiles = Arcs; after Lab 2 each Slash Strike in radius = Arc) → before the mark is back, set 2 + reuse Conduit to **recall** it (recall cooldown `unverified`) → repeat. Eviscerate loses its Arcs; the "Arcs during Eviscerate" hand-math row is dead unless the Conduit can sit outside the 6 m zone but still have you in its radius (`unverified`).
+**Old boss loop (dead):** set 2 → Conduit on the boss (2 Conduits with Deadly Current) → set 1 → Rending Dash (3 Frenzy on unique) → [Intimidate] → Eviscerate (9 Strikes, each Strike in the Conduit radius triggers Arc) → Charged Slash until Dash is back. Recast Conduit every 6 s or when hit 10 times.
 **Maps:** Charged Slash to open (projectiles through Conduit = Arcs, Ruin splash) → Rending Dash into a rare → Eviscerate chains through the pack (each kill adds Strikes, Dismember II chunks) → repeat. Conduit lasts 30 s: drop it in big rooms only.
 
 ## Leveling paths
@@ -215,7 +216,7 @@ Set 2 (thrown weapon) gets the same lightning nodes (Flash Storm, Lightning Rod,
 ## Launch checklist (kill-switches first)
 1. **Lightning Strikes: does each Eviscerate Strike count as "use a Strike"?** If only once per use, Arcs during Eviscerate drop to 1 → total −935% (−1,870% with 2 Conduits).
 2. **Deadly Current: do both Conduits trigger on one Strike?** If not, use the 1-Conduit row.
-3. **Eviscerate teleport:** does it stay inside the Conduit radius? Does it waste Strikes hitting the Conduit (it is hittable 10×)?
+3. **Eviscerate teleport:** does it stay inside the Conduit radius? Does it waste Strikes hitting the Conduit (it is hittable 10×)? → **YES, Strikes hit the Conduit** (user in-game report, 2026-12-11). Likely a big part of "Eviscerate not doing damage". Boss loop changed: Eviscerate with no Conduit out, Conduit only for the Charged Slash phase. Open: how many of 9 Strikes go to it, does it break, is recall on cooldown.
 4. **Arc projectiles on a lone boss:** how many of 5 hit?
 5. Max Frenzy Charges at base.
 6. Storm Lord Electrocute buildup on bosses → Combat Frenzy uptime.

@@ -116,7 +116,7 @@ a{color:var(--s2)}
   </svg>
   <div class="wrap" style="position:relative">
     <h1>Storm Eviscerate</h1>
-    <p class="sub">Duelist · Master at Arms · melee with thrown-Conduit Arcs.<br>Get Frenzy → Eviscerate inside the Conduit → every Strike fires Arcs → Arcs Electrocute → Electrocute gives Frenzy.</p>
+    <p class="sub">Duelist · Master at Arms · melee with thrown-Conduit Arcs.<br>Get Frenzy → Eviscerate the boss (no Conduit out: its Strikes hit the Conduit) → Charged Slash through the Conduit fires Arcs → Arcs Electrocute → Electrocute gives Frenzy.</p>
     <div class="chips">
       <span class="chip">Redux file: <b>P1 Storm Eviscerate</b></span>
       <span class="chip">Main tree: <b>108 points</b></span>
@@ -283,7 +283,7 @@ const labs=[
 ];
 document.getElementById('labs').innerHTML=labs.map(l=>`<div class="lab"><div class="n">${l.n}</div><h3>${l.h}</h3><p>${l.p}</p></div>`).join('');
 
-const boss=['Swap to set 2, throw Conduit on the boss (two with Deadly Current).','Swap back to set 1.',"Sniper's Mark on the boss. Hit it until a crit pops the mark: 3 Frenzy.",'Intimidate, if you use it.','Eviscerate: 9 Strikes from 3 Frenzy, each inside the Conduit fires Arcs.','Before Lab 2: hold Bloodied Blade now (0 Frenzy left) for Ready Stance. After Lab 2: skip it, plain Charged Slash Strikes fire Arcs and Shock.','Charged Slash until the mark is back (6 s). Rending Dash adds or a low-life boss for cull + Frenzy. Recast Conduit every 6 s or after 10 hits.'];
+const boss=["No Conduit out. Eviscerate Strikes hit your own Conduit (tested in game), so recall it first.","Sniper's Mark on the boss. Hit it until a crit pops the mark: 3 Frenzy.",'Intimidate, if you use it.','Eviscerate: all 9 Strikes on the boss.','Swap to set 2, throw Conduit next to the boss. Swap back to set 1.','Before Lab 2: hold Bloodied Blade now (0 Frenzy left) for Ready Stance. After Lab 2: skip it, plain Charged Slash Strikes fire Arcs and Shock.','Charged Slash through the Conduit until the mark is almost back (6 s). Rending Dash adds or a low-life boss for cull + Frenzy.','Swap to set 2 and press Conduit again to recall it. Then back to step 2.'];
 const maps=['Charged Slash from Ready Stance to open. Its projectiles through the Conduit fire Arcs; Ruin adds splash.','Rending Dash into a rare.','Eviscerate through the pack. Kills add Strikes; Dismember II makes chunks.','Repeat. The Conduit lasts 30 s, so drop it in big rooms only.'];
 document.getElementById('boss').innerHTML=boss.map(x=>`<li><span>${x}</span></li>`).join('');
 document.getElementById('maps').innerHTML=maps.map(x=>`<li><span>${x}</span></li>`).join('');
