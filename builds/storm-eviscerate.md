@@ -289,3 +289,12 @@ Gems: Conduit Chain I → Elemental Armament II · Charged Slash Innervate → E
 Result (Redux CombinedDPS): **Arc 954 → 1320 (+38%)**, **Charged Slash 509 → 871 (+71%)**. Eviscerate not scored (Redux doesn't model Strikes); Locked On applies to it too.
 Next with more points / weapon set points (both sets, same nodes): Flash Storm 12337 (6 pts: 15% + 6% lightning pen, +18.5% Arc) or Forces of Nature 3985 (5 pts: 15% ele pen for attacks, +18.8% Arc). Pick one: Elemental Penetration support already gives 30%, two pen sources overshoot 50% res.
 Kept on purpose: Thunderstruck (electrocute loop with The Storm Lord), The Frenzied Bear (25% inc dmg after consuming Frenzy — Eviscerate keeps it up; Redux scores 0 as condition is off), Relentless (removing it drops 3 nodes and 1193 armour).
+
+### Weapon set points plan (user: 12 unspent, 2026-12-12)
+Redux spec 2 "PREVIEW main + weapon set pts (both sets)" = tuned main tree + these 12 as main nodes (Redux has no weapon set allocation tool; level was raised to 70 to place them, then set back to 54). Spec 1 = the real 69-point main tree.
+In game: spend each point on the SAME node in set 1 and set 2 (covers Arcs whichever set's passives they read).
+1. Flash Storm path, 6: Strength 17118 → Elemental Attack Damage 62510 → 56818 → 51336 → Lightning Penetration 53965 (6%) → **Flash Storm 12337** (15% lightning pen).
+2. Attack Speed 97, Attack Speed 52442 (3% each; faster Slash = more Arc triggers).
+3. Elemental Attack Damage 8697, 64140.
+4. Attack Damage 59915, 13081.
+Redux Arc CombinedDPS: 1320 → **2117 (+60%)** at lvl 54 (Flash Storm path alone +37%).
