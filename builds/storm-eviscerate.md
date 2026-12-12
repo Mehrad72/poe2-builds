@@ -340,3 +340,22 @@ Redux note: the MCP tools have no weapon-set allocation (alloc_node is main tree
 - **Combat Frenzy**: Frenzy on Freeze/Electrocute/Pin, max once per 7.1 s (The Storm Lord makes lightning build Electrocute).
 Boss loop: Sniper's Mark → crit → 3 Frenzy → Eviscerate → Slash; recast Mark on cooldown. ~1 Eviscerate per 6 s keeps Frenzied Bear (8 s) on.
 Gem change: Sniper's Mark Charge Profusion I → **Cooldown Recovery II** (6 s → ~4.3 s; Profusion does nothing on a Unique, 3 = max Frenzy). Rending Dash keeps CDR II for clear (kills → Frenzy).
+
+## Giant's Blood? (2026-12-12) — verdict: no
+Node text (Redux, Giant's Blood 32349, path 9 points from the tuned tree): "You can wield Two-Handed Axes, Maces and Swords in one hand" / "Triple Attribute requirements of Martial Weapons" / "Inherent Life granted by Strength is halved".
+Ascendancy reductions (Redux text): Manifold Master "Martial Weapons have 20% reduced Attribute Requirements"; Vaal Artefacts (1718) "30% reduced", but it costs 5 ascendancy points and only 4 are left after Lessons in War → can't have it with Deadly Current + Manifold.
+Attribute math, Saw Blade 44 Str / 32 Dex (Redux item):
+- ×3 = 132 / 96. You have 151 / 104 → already OK, no reduction needed.
+- With Manifold: ×3 × 0.8 = 106 / 77. Vaal Artefacts adds nothing you need.
+Redux test (level 63, tuned spec, second Saw Blade copy in Weapon 2, rolled back after):
+| | 1 Saw Blade | 2 Saw Blades (Giant's Blood) |
+|---|---|---|
+| Life | 1348 | 1237 (path) → 1254 with 2nd blade's +17 Str |
+| Brinerot Arc | 1320 | 1310 |
+| Eviscerate (Strikes not calculated) | 1049 | 1038 |
+| Charged Slash TotalDPS / CombinedDPS | 1587 / 871 | 2203 / 604 |
+- Arc = boss damage, "dealt by your thrown weapon" → dual wield gives nothing.
+- Charged Slash: Redux disagrees with itself (+39% Total, −31% Combined). Not sure which is right.
+- Cost: 9 points, −111 life at 63 (halved Str life), and a second big sword to keep.
+Better use of 9 points: the map-target nodes (Brinerot Ferocity / Mutewind Agility res + armour, Lightning Rod).
+Re-check only if a Slash-only setup (no Conduit) becomes the plan.
