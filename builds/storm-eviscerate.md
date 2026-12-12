@@ -376,3 +376,15 @@ Fair test: level 60, matched crafted rares (same mods, mid rolls, ilvl 60, no ru
 - Also lost: Saw Blade's Readied 25% AoE implicit and Fully Broken Armour rune.
 Net: only worth it if Charged Slash does most of your damage. With Arcs + Eviscerate on bosses, a wash or worse, plus a respec and two new weapons.
 Giant's Blood (above) gets dual Slash hits and keeps the 2H nodes: +39% Slash, Arc and Eviscerate flat.
+
+## REWORK: no-Frenzy (2026-12-12)
+User in-game: Eviscerate still weak, Echoing Strikes + Charged Slash weak → stop building around Frenzy. Core stays Charged Slash + Conduit Arcs (53k test).
+Redux: spec 4 "REWORK no-Frenzy (69 pts)" + skill set 2 "REWORK no-Frenzy" (spec 1 + skill set "Default" = live character, untouched).
+- Tree: The Frenzied Bear 34543 out (only works if a Frenzy was consumed) → Attack Damage 19223 in (+34 Arc in Redux).
+- Weapon set points (12, still unspent): Flash Storm path 17118 → 62510 → 56818 → 51336 → 53965 → 12337, then 97, 52442, 8697, 64140, 59915, 13081 (plan above, Redux preview +60% Arc). Biggest gain of the rework.
+- Gems off: Eviscerate, Combat Frenzy (frees 30 Spirit), Sniper's Mark (Redux −2.4% Arc; frees a gem group, Redux cap 9).
+- Gem in: Earthrend test (Redux text: "Blades can be charged by Chaining Lightning beams", charged blades 43%, 100% → lightning, zap every 0.8 s, 3 targets, limit 10). Test: do Arcs charge the blades? If not, drop it.
+- Kept: Conduit (EP / EA II / Prolonged Electrocution), Charged Slash (EP / EA II / Rapid Attacks II), Rending Dash (clear), Herald of Thunder, Sand Scour (Ready Stance), Shock and Awe.
+- Freed 30 Spirit: Deadly Herald on Herald of Thunder (+20 Spirit, 30% more).
+- Gear: no change. Res still cold −12 / lightning −23 → tree fix later (Brinerot Ferocity, Mutewind Agility in map plan).
+- Ascendancy unchanged: Lab 3 Deadly Current + Passive Points, Lab 4 Manifold Master + Tsoatha's Blessing.
