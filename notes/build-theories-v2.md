@@ -62,7 +62,7 @@ Lightning Spear (poe2db, L20): 343%, 60% attack speed, bolts 5 × 234%, Frenzy �
 ## 5. Mirage Stampede — #1 on Redblade (wild, `unverified`)
 Heat Mirage echoes "the Strike" that consumes Redblade-Forged (every 0.6 s). Primal swings are ~1 s apart, so every swing is Forged, Final Strike included. If the echo copies the Final Strike **with** its stampede → +~2,600-4,900 per combo. Loses Arcs → needs another Shock source (Lightning Spear bolts: 200% more Shock chance). Could beat everything or fizzle (does the echo still have a Shock to consume?).
 
-## 6. Charged Blade Field (add-on to the current build)
+## 6. Charged Blade Field (add-on to the current build) — DEAD (user in-game report 2026-12-12: Arcs don't charge Earthrend blades, "nothing happens")
 Earthrend blades "can be charged by Chaining Lightning beams"; Arc has `is source of chaining lightning damage`. 10 blades × 43% / 0.6 s ≈ +717%/s if Arcs charge them. Cheapest test of all.
 
 ## 7. Cyclone Storm

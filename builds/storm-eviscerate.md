@@ -384,6 +384,7 @@ Redux: spec 4 "REWORK no-Frenzy (69 pts)" + skill set 2 "REWORK no-Frenzy" (spec
 - Weapon set points (12, still unspent): Flash Storm path 17118 → 62510 → 56818 → 51336 → 53965 → 12337, then 97, 52442, 8697, 64140, 59915, 13081 (plan above, Redux preview +60% Arc). Biggest gain of the rework.
 - Gems off: Eviscerate, Combat Frenzy (frees 30 Spirit), Sniper's Mark (Redux −2.4% Arc; frees a gem group, Redux cap 9).
 - Gem in: Earthrend test (Redux text: "Blades can be charged by Chaining Lightning beams", charged blades 43%, 100% → lightning, zap every 0.8 s, 3 targets, limit 10). Test: do Arcs charge the blades? If not, drop it.
+  **User in-game report (2026-12-12): Earthrend + Conduit → "nothing happens". Dropped** (disabled in REWORK skill set).
 - Kept: Conduit (EP / EA II / Prolonged Electrocution), Charged Slash (EP / EA II / Rapid Attacks II), Rending Dash (clear), Herald of Thunder, Sand Scour (Ready Stance), Shock and Awe.
 - Freed 30 Spirit: Deadly Herald on Herald of Thunder (+20 Spirit, 30% more).
 - Gear: no change. Res still cold −12 / lightning −23 → tree fix later (Brinerot Ferocity, Mutewind Agility in map plan).
