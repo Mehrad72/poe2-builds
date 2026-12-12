@@ -1,72 +1,86 @@
-# Master at Arms — build theories v2 (2026-12-11, from scratch)
+# Master at Arms — build theories v2 (2026-12-11, redone from scratch)
 
-User brief: any skill, any weapon, ascendancy must be Master at Arms. Current P1 (Charged Slash + Conduit) stays as the live build meanwhile.
+User brief: any skill, any weapon, ascendancy must be Master at Arms. Current P1 (Charged Slash + Conduit) stays live meanwhile.
 
-## What live play taught us (use these, not old assumptions)
-- Arcs carry. Charged Slash + Conduit tested **53k** vs 3-Frenzy Eviscerate **19k** (user in-game, lvl 45). Paper math said the opposite → the game adds something we don't count (more Arc projectiles hitting, Shock, Herald bolts). `unverified` which.
-- Eviscerate Strikes hit your own Conduit (user in-game). The Conduit is a target. Anything that hits it may burn its 10 hits.
-- Weapon set points are converted normal points, not extras (user in-game). Budget = normal points.
-- Arc cap: Brinerot Arc CD 0.15 s → max ~6.7 Arcs/s (granted-skills.md §1). More Strikes/projectiles per second = more Arcs, up to the cap.
+**Bias check (user called it out):** the first pass anchored on the user's own Conduit + sword setup (3 of 4 theories). This pass started from the full poe2db skill list (/us/Skill_Gems, all weapon groups: bow, sword, dagger, mace, elemental, spear, crossbow, quarterstaff, primal) and from every MaA engine, not from the current character.
+
+## Live-play lessons (beat old assumptions)
+- Arcs carry: Charged Slash + Conduit **53k** vs 3-Frenzy Eviscerate **19k** (user in-game, lvl 45). Paper math said the opposite → the game adds damage we don't count. `unverified` what.
+- Eviscerate Strikes hit your own Conduit (user in-game).
+- Weapon set points = converted normal points, not extras (user in-game).
+
+## MaA engine inventory (notes/master-at-arms-nodes.md, granted-skills.md)
+| Engine | Core text | Wants |
+|---|---|---|
+| Brinerot Conduit | Arc 187%, 5 proj, CD 0.15 s; projectiles through it or Strikes in radius (Lightning Strikes) trigger Arcs | many Strikes/projectiles per second |
+| Mutewind Tempest | projectiles that touch it are **copied** + Ice Burst 326%; 10 hits | few, big projectiles |
+| Redblade Forge | Forged every 0.6 s near sphere; Strikes consume it → Flare 163%; Heat Mirage: **"a Forged Mirage Echoes the Strike"**; Slams on sphere → Eruption 326% | big Strikes |
+| Formative Years | Blackguard: slams trigger chargeable Buried Blades · Pit Fighter: Blood Loss leech · Slumborn: Sand Disk on Heavy Stun | slams / phys / stun |
+| Masteries (1 free per set with Manifold) | **Conviction:** Phys Hits Lucky, **"Final Strikes can be performed twice in succession"** · Bombardment: Repeatable Attacks 20% extra repeat, +50% chain · Ruin: Strikes Splash · Determination · Malice · Pinpoint (20% CDR) · Consideration | combo skills with a Final Strike |
+| Traditions | Karui +200 life · Vaal aggravate bleed · Maraketh cold → ignite | niche |
 
 ## Hand math basis
-L20 gem %, no supports, single target, % of weapon per second. 2H sword 1.2 APS (base), crossbow 1.6 APS (`unverified`). Arc = 187%, 1 of 5 projectiles hits a lone boss (`unverified`). Same basis for every row so they compare.
+L20 gem %, no supports, single target, % per second. Base weapon 1.2 APS for every weapon (spear/crossbow real APS `unverified`). Arc 1 of 5 projectiles hits a lone boss (`unverified`).
 
-| # | Theory | Paper %/s | Melee? | Testable now? |
-|---|---|---|---|---|
-| 1 | **Charged Blade Field** (add-on to current build) | current ~540 + up to ~717 | yes | **yes, today** |
-| 2 | **Storm Gunner** (crossbow Rapid Shot through Conduit) | ~2,070 | no (ranged) | needs crossbow |
-| 3 | **Cyclone Storm** (Cyclone inside Conduit on Shocked Ground) | ~1,070 best / ~460 worst | yes | needs Cyclone gem |
-| 4 | **Forge Mirage** (Redblade: every Strike echoed) | ~785 with Charged Slash | yes | needs a Redblade char |
-| — | Current P1: Charged Slash + Conduit | ~540 (game says better) | yes | live |
+## Ranked
+| # | Theory | Weapon | Paper %/s | Melee? | New engine? |
+|---|---|---|---|---|---|
+| 1 | **Stag Stampede** — Primal Strikes + Conviction + Arcs for Shock | Spear (+ melee throw weapon) | **~1,750** (range 1,170-2,550) | yes | **yes** |
+| 2 | **Storm Gunner** — Rapid Shot through Conduit | Crossbow | ~2,070 (~650 if bolts use Conduit hits) | no | old P3 |
+| 3 | **Spearhead Detonation** — Rapid Assault + Detonator + Conviction + Arcs | Spear | ~1,700 | yes | yes |
+| 4 | **Tempest Lance** — Lightning Spear copied by Mutewind | Spear | ~900 | hybrid | yes |
+| 5 | **Mirage Stampede** — #1 on Redblade: Heat Mirage echoes the Final Strike | Spear | #1 + up to ~1,300 | yes | yes (wild) |
+| 6 | Charged Blade Field (add-on to current build) | Sword | current + up to ~717 | yes | add-on |
+| 7 | Cyclone Storm | 2H sword | ~1,070 / ~460 | yes | Conduit variant |
+| — | Current P1 (Charged Slash + Conduit) | Sword | ~540 on paper (game: better) | yes | live |
 
 ---
 
-## 1. Charged Blade Field — Buried Blades charged by Arcs
-**Idea:** Earthrend plants Buried Blades. Blades "can be charged by Chaining Lightning beams, causing them to fire their own Chain Lightning". Brinerot Arc has `is source of chaining lightning damage` (same flag as Living Bolt and Charged Blades). Arcs fire constantly → blades stay charged → 10 blades zapping the boss.
-- Earthrend (granted-skills.md §2, vaal.tools L20): fissure 94%, eruption 78%, **Charged Blades 43%, zap every 0.6 s, 3.5 m, 3 targets**, limit 10 blades, blade 8 s, charge 4 s. Ready Stance: "a series of blades along the length of the fissure".
-- Math: 10 blades × 43% / 0.6 s = **~717%/s** on a boss if all 10 are in 3.5 m and stay charged. Doubles the current build on paper.
-- Fits the current character: same sword, same Conduit, Earthrend is tier 3. Ready Stance from Bloodied Blade.
-- **Kill-switches:** (a) do Arcs count as "Chaining Lightning beams" for charging? (b) how many blades does a Ready Stance Earthrend make? (c) can Arcs or your Slashes hit/destroy the blades?
-- Not Seething Metal: it liquefies Buried Blades (eats them). Seething sustained = 327% per 2 s ≈ 164%/s (poe2db L20). Charged blades win.
+## 1. Stag Stampede — Primal Strikes (spear) **[top new pick]**
+Primal Strikes (poe2db, L20): Melee Strike, Lightning, Payoff · 80% attack speed · normal strikes **250%** (40% → lightning) · first two strikes "conjure a charging Wildwood spirit if they Hit a Shocked enemy" · **Final Strike 312%**, 35% less attack speed, 60% → lightning, **"Inflict Elemental Exposure on Hit, lowering Total Elemental Resistances by 50%"**, "Consume Shock on Hit" → stampede of **7 spirits** (hidden `primal strikes number of stags [7]`) · Spirits **435%** each, 100% lightning, hidden "stampede damage +50% final".
+- Shock source (Primal "never shock"s itself): Brinerot Conduit. Strikes in radius fire Arcs (Lightning Strikes); Arc lightning shocks. **Skip The Storm Lord** here (it stops lightning hits contributing to Shock chance).
+- Combo time: 1.04 + 1.04 + 1.6 s ≈ 3.7 s.
+- Per combo: 2 × 250 + 2 spirits × 435 + final 312 + stampede (4 of 7 hit × 435 × 1.5 = 2,610) ≈ 4,290 → **~1,170%/s**. All 7 hit: ~1,700%/s.
+- Exposure −50% elemental res on the boss → ×1.5 on the mostly-lightning damage → **~1,750%/s** (up to ~2,550).
+- **Conviction** (spear mastery): Final Strike twice → a 2nd 312% + Exposure refresh (shock already consumed). Phys hits Lucky.
+- Arcs on top: 3 Strikes per combo → ~150%/s.
+- **Kill-switches:** how many of 7 stags hit one boss; does the +50% final stack on 435%; do Arcs shock reliably on bosses; Conviction needs a spear equipped?
 
-## 2. Storm Gunner — crossbow Rapid Shot through the Conduit (= old P3, now allowed)
-`builds/storm-gunner.md` has the full doc. The user now accepts any skill, so ranged is back in.
-- Rapid Shot (poe2db, 1.0): 550% attack speed, 94% @ L20, 100 bolts, 60% phys → fire, 1.0 change "+20% more attack speed", "no longer overheats". ~8.8 bolts/s.
-- Bolts through the Conduit → Arcs at the cap: 6.7 × 187% = 1,247 + Rapid Shot 8.8 × 94% = 827 → **~2,070%/s**. ~3.8× current P1 on paper.
-- Conduit needs a melee weapon ("Requires Any non-Talisman Melee Martial Weapon"): crossbow set 1, melee set 2 to throw.
-- **Kill-switch:** do projectiles passing through use up the Conduit's 10 hits? If yes: 10 Arcs per throw, then ~6 s CD → drops to ~600-700%/s.
-- Cheap test on the current char: Ready Stance Charged Slash (5 projectiles) through the Conduit. Count Arcs. Does the Conduit vanish sooner?
+## 2. Storm Gunner — crossbow (old P3, now allowed)
+`builds/storm-gunner.md`. Rapid Shot (poe2db 1.0): 550% attack speed, 94%, no overheat, +20% more attack speed in 1.0. 6.7 Arcs/s × 187% + 8.8 bolts × 94% ≈ **2,070%/s**. Kill-switch: do bolts burn the Conduit's 10 hits (→ ~650%/s).
 
-## 3. Cyclone Storm — melee Arc capper
-**Idea:** Cyclone is a Strike that hits ~4×/s. With Lightning Strikes ("Triggers Brinerot Arc when you use a Strike within its radius") that is near the Arc cap, in melee. Blade Conduit leaves Shocked Ground → Cyclone becomes a lightning cyclone.
-- Cyclone (poe2db): Sword, Melee, **Strike**, Channelling · 330% attack speed · 29-56% · Dual Swords or 2H Sword · "Overlapping an Elemental Ground Surface takes on that Element" · "Elemental cyclones Gain 50% of damage as damage of the corresponding Type".
-- Blade Conduit: Nova, CD 6 s, 374% @ L20, Shocked Ground 3 m 4 s (vaal.tools).
-- Math: 1.2 × 3.3 ≈ 4 hits/s × 56% × 1.5 = 333 + Arcs 4 × 187% = 740 → **~1,070%/s**.
-- Worst case: Cyclone hides "main channelling action sustains every 600% of attack time" (poe2db hidden stat). If "use a Strike" fires once per sustain (every ~6 hits) → ~0.66 Arcs/s → **~460%/s**, worse than now.
-- **Kill-switches:** (a) one Arc per spin hit, or per sustain? (b) do Cyclone hits burn the Conduit's 10 hits? (Eviscerate hit it, so likely yes.) (c) the nerf: vaal.tools 56% vs older poe2db 78%.
+## 3. Spearhead Detonation — Rapid Assault (spear)
+Rapid Assault (poe2db, L20): 6 stabs 78%, 40% attack speed · **Final Strike 312%** leaves a spearhead (limit 5 per target, 30 s) · **Detonator Skills explode spearheads: 546% each**.
+- One use ≈ 2.1 s: 6 × 78 + 312 = 780 + 1 spearhead (546 when detonated) → ~630%/s.
+- **Conviction:** Final Strike twice → 2 spearheads per use → ~1,040%/s.
+- Arcs: 7-8 Strikes per use ≈ 3.6/s × 187% ≈ 670%/s → **~1,700%/s**.
+- Needs a Detonator (spear: Explosive Spear). Its numbers not pulled yet.
 
-## 4. Forge Mirage — Redblade, every Strike echoed
-**Idea:** pick Redblade instead of Brinerot. Standing near the sphere grants Redblade-Forged every 0.6 s; Strikes consume it → Flare + **Heat Mirage: "Consuming Redblade-Forged causes a Forged Mirage to Echo the Strike."** Roughly a free copy of your Strike every 0.6 s.
-- Forge (granted-skills.md §1): Forged every 0.6 s within 3 m · Flare 163% @ L20 · sphere hit limit counts **Slams** (6), not Strikes → no "Strikes eat the Conduit" problem.
-- Math with Charged Slash (1.38/s, 0.72 s apart > 0.6 s, so every Slash is Forged): 280 Slash + 280 echo + 1.38 × 163 Flare = **~785%/s**. Bigger Strike = bigger echo.
-- Molten Offering: added fire = 30% of the thrown weapon's fire damage.
-- **Kill-switches:** (a) does Forged stack, or is it one charge (caps echo at 1.67/s)? (b) is the echo full damage? (c) Lessons in War is choose-one: the current char would need an ascendancy respec.
-- Fire, not lightning: the current char's 30% lightning is wasted; the 2H and melee nodes still apply.
+## 4. Tempest Lance — Lightning Spear through Mutewind
+Lightning Spear (poe2db, L20): 343%, 60% attack speed, bolts 5 × 234%, Frenzy → splits to 3. Tempest copies the spear + Ice Burst 326% per touch; 0.72 throws/s never empties 10 hits per 6 s. Per throw 343 + copy 343 + 326 ≈ 1,012 + bolts → **~900%/s**. Cold/lightning mix. Below #1.
 
-## Dropped
-- **Eviscerate core** (P1/P2): tested 19k vs 53k.
-- **Mutewind Tempest:** durability 10, projectiles "destroy" Tempests (Avalanche text) → ~10 Ice Bursts per 6 s (weapon-sweep.md).
-- **Seething Metal** as main: ~164%/s sustained; eats the blades #1 needs.
-- **Mace slams + Forge eruptions:** 6 slams per sphere cap (weapon-sweep.md).
+## 5. Mirage Stampede — #1 on Redblade (wild, `unverified`)
+Heat Mirage echoes "the Strike" that consumes Redblade-Forged (every 0.6 s). Primal swings are ~1 s apart, so every swing is Forged, Final Strike included. If the echo copies the Final Strike **with** its stampede → +~2,600-4,900 per combo. Loses Arcs → needs another Shock source (Lightning Spear bolts: 200% more Shock chance). Could beat everything or fizzle (does the echo still have a Shock to consume?).
 
-## Tests for the user, cheapest first (current character)
-1. Plant Earthrend blades near the Conduit, then Charged Slash. Do the blades get charged (glow / zap)? → decides #1.
-2. During the 53k combo: does the Conduit disappear before 30 s? → do Slash hits burn its 10 hits.
-3. Ready Stance Charged Slash through the Conduit: how many Arcs? Conduit gone sooner? → decides #2.
-4. Lone boss: how many of an Arc's 5 projectiles hit?
+## 6. Charged Blade Field (add-on to the current build)
+Earthrend blades "can be charged by Chaining Lightning beams"; Arc has `is source of chaining lightning damage`. 10 blades × 43% / 0.6 s ≈ +717%/s if Arcs charge them. Cheapest test of all.
+
+## 7. Cyclone Storm
+Cyclone 330% attack speed, 56% (vaal.tools nerf), Strike, elemental cyclone +50%. ~4 hits/s → near Arc cap → ~1,070%/s, but a hidden "sustains every 600% of attack time" may mean one "use" per ~6 hits → ~460%/s. Likely breaks the Conduit (Eviscerate did).
+
+## Dropped (and why)
+- Eviscerate core: tested 19k vs 53k.
+- Mace slams + Forge eruptions: 6 slams per sphere.
+- Bleed builds (Pit Fighter, Haemorrhage, Vaal): 1.0 removed bleed from the tree, Bleed supports unobtainable (granted-skills.md §3).
+- Flicker Strike (quarterstaff): Power Charges; MaA's charge tools are Frenzy.
+- Seething Metal: ~164%/s, eats Buried Blades.
+- Sand of the Dunes: triggers on Heavy Stun, rare on bosses.
+
+## Tests (current character can do #6 and the Conduit questions)
+1. Earthrend blades next to the Conduit + Charged Slash: do blades charge? (→ #6)
+2. Does the Conduit vanish before 30 s in the 53k combo? (→ #2, #7)
+3. Ready Stance Charged Slash projectiles through the Conduit: Arc count, Conduit lifetime? (→ #2)
+4. Lone boss: how many of an Arc's 5 projectiles hit? (→ all Brinerot rows)
 
 ## Screenshots wanted
-- **Earthrend** (in-game tooltip, all tabs: how many blades in Ready Stance)
-- **Cyclone** (if the user can get the gem)
-- **Seething Metal** (in-game, to confirm)
-- **Charged Slash Projectiles tab** again only if Chaining text differs
+Primal Strikes, Rapid Assault, Explosive Spear, Lightning Spear, Earthrend (all tabs), Cyclone. Spear gems need a spear to be useful; tooltips alone settle the numbers.
