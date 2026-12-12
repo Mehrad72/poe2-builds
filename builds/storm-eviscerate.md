@@ -334,3 +334,4 @@ Fix: **Echoing Strikes** (Redux text: Spell, CD 9.00 s at L20, "Consume all Fren
 - Slot: Echoing Strikes replaces Sand Scour (Sand Scour eats a Frenzy anyway).
 - Skip Viridi's Will: only the skill that consumed the charge gains the lightning (= Echoing Strikes itself).
 Redux note: the MCP tools have no weapon-set allocation (alloc_node is main tree only); specs 2/3 show weapon set nodes as main nodes.
+**Update (user in-game report, 2026-12-12): Echoing Strikes tested — "sucks". Dropped. Eviscerate "getting better".** → Frenzy spender on bosses = Eviscerate. Loop: Rending Dash (3 Frenzy) → Eviscerate → Charged Slash until Dash is back (~2.9 s with CDR II; Second Wind stores 2 Dashes). Spending every ~3 s keeps The Frenzied Bear on 100% (25% increased damage for every skill, Arcs included). Eviscerate Strikes inside the Conduit radius also trigger Arcs (Lightning Strikes) but use up Conduit hits (10; 20 with Deadly Current) — recast Conduit more often.
