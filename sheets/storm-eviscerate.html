@@ -116,7 +116,7 @@ a{color:var(--s2)}
   </svg>
   <div class="wrap" style="position:relative">
     <h1>Storm Eviscerate</h1>
-    <p class="sub">Duelist · Master at Arms · melee with thrown-Conduit Arcs.<br>Get Frenzy → Eviscerate the boss (no Conduit out: its Strikes hit the Conduit) → Charged Slash through the Conduit fires Arcs → Arcs Electrocute → Electrocute gives Frenzy.</p>
+    <p class="sub">Duelist · Master at Arms · melee with thrown-Conduit Arcs.<br>Bosses: Charged Slash through the Conduit fires Arcs (53k tested vs 19k for Eviscerate). Packs: Eviscerate, where kills add Strikes.</p>
     <div class="chips">
       <span class="chip">Redux file: <b>P1 Storm Eviscerate</b></span>
       <span class="chip">Main tree: <b>108 points</b></span>
@@ -233,7 +233,7 @@ const ladder=[
 document.getElementById('ladder').innerHTML=ladder.map((s,i)=>`<div class="step${i==4?' now':''}"><div class="lv">${s.lv}</div><div class="lvl">${s.lvl}</div><h3>${s.nm}</h3><p>${s.t}</p></div>`).join('');
 
 const skills=[
-  {c:S1,nm:'Eviscerate',meta:'Set 1 · boss + pack nuke · from level 41',sup:['Heavy Swing','Heightened Charges','Brutality II','Close Combat II','Heft'],alt:['Dismember II (maps, swap for Heft)','3 sockets only: Heavy Swing + Heightened Charges + Brutality II (Glyph Stinger) or Close Combat (Chimeric Beak)']},
+  {c:S1,nm:'Eviscerate',meta:'Set 1 · pack clear (kills add Strikes) · not for bosses: 19k vs 53k Slash + Conduit, tested',sup:['Heavy Swing','Heightened Charges','Brutality II','Close Combat II','Heft'],alt:['Dismember II (maps, swap for Heft)','3 sockets only: Heavy Swing + Heightened Charges + Brutality II (Glyph Stinger) or Close Combat (Chimeric Beak)']},
   {c:S1,nm:"Sniper's Mark",meta:'Boss Frenzy · crit pops it: 1 / 2 / 3 Frenzy (normal-magic / rare / unique)',sup:['Charge Profusion I','Prolonged Duration I','Efficiency I']},
   {c:S1,nm:'Rending Dash',meta:'Set 1 · kill = 1 / 2 / 3 Frenzy, cull, keeps Ready Stance',sup:['Charge Profusion II','Second Wind','Cooldown Recovery II','Close Combat I','Dismember I']},
   {c:S1,nm:'Bloodied Blade',meta:'Before Lab 2 only · Ready Stance key · eats a Frenzy, so hold it right after Eviscerate. Drop it after Lab 2.',sup:[]},
@@ -283,7 +283,7 @@ const labs=[
 ];
 document.getElementById('labs').innerHTML=labs.map(l=>`<div class="lab"><div class="n">${l.n}</div><h3>${l.h}</h3><p>${l.p}</p></div>`).join('');
 
-const boss=["No Conduit out. Eviscerate Strikes hit your own Conduit (tested in game), so recall it first.","Sniper's Mark on the boss. Hit it until a crit pops the mark: 3 Frenzy.",'Intimidate, if you use it.','Eviscerate: all 9 Strikes on the boss.','Swap to set 2, throw Conduit next to the boss. Swap back to set 1.','Before Lab 2: hold Bloodied Blade now (0 Frenzy left) for Ready Stance. After Lab 2: skip it, plain Charged Slash Strikes fire Arcs and Shock.','Charged Slash through the Conduit until the mark is almost back (6 s). Rending Dash adds or a low-life boss for cull + Frenzy.','Swap to set 2 and press Conduit again to recall it. Then back to step 2.'];
+const boss=['Boss damage is Charged Slash + Conduit now. Tested in game: 53k vs 19k for a 3-Frenzy Eviscerate.','Swap to set 2, throw Conduit next to the boss. Swap back to set 1.',"Sniper's Mark on the boss. Hit it until a crit pops the mark: 3 Frenzy.",'Test: Echoing Strikes (spends all Frenzy) right before Charged Slash. Do the afterimages also fire through the Conduit? Not tested.','Charged Slash through the Conduit. Rending Dash adds or a low-life boss for cull + Frenzy.','No Eviscerate on bosses while the Conduit is out: its Strikes hit the Conduit.','Recast Conduit when it runs out or after 10 hits.'];
 const maps=['Charged Slash from Ready Stance to open. Its projectiles through the Conduit fire Arcs; Ruin adds splash.','Rending Dash into a rare.','Eviscerate through the pack. Kills add Strikes; Dismember II makes chunks.','Repeat. The Conduit lasts 30 s, so drop it in big rooms only.'];
 document.getElementById('boss').innerHTML=boss.map(x=>`<li><span>${x}</span></li>`).join('');
 document.getElementById('maps').innerHTML=maps.map(x=>`<li><span>${x}</span></li>`).join('');

@@ -108,6 +108,9 @@ CD 8 s, empowers 1 attack per 10 enemy Power (max 50), empowered attacks Trigger
 
 User's swords (2026-12-11, user: "my swords are fine"): Chimeric Beak (Rippled Longsword) 47-99 phys, 8-12 fire, 1-39 lightning, 8% crit, 1.41 APS · Glyph Stinger (Ritual Sword) 50-95 phys, 8-12 fire, 2-20 lightning, 6.15% crit, 1.20 APS, 5.22% phys leeched as mana.
 
+## PIVOT 2026-12-11: boss damage = Charged Slash + Conduit
+User in-game test (lvl 45): Conduit + Charged Slash combo **53k** vs one 3-Frenzy Eviscerate **19k** (same boss; unit as the user reported it). Even with Heavy Swing + 20% quality (~×1.6 → ~30k) Eviscerate loses. Eviscerate = pack clear only (kills add Strikes, zone grows). Keep the 3 × 10% lightning nodes (they scale Slash + Arcs). Frenzy on bosses: test Echoing Strikes before Charged Slash (in-game L9: 1 afterimage + 1 per Frenzy; do afterimages fire through the Conduit? `unverified`). Next: Charged Slash supports + set 2 (Conduit) weapon set points for the Arcs.
+
 ## Weapon set points are NOT extra points (user in-game report, 2026-12-11)
 A weapon set point is one of your normal passive points, marked as a weapon set point: it buys one node in set 1 AND one node in set 2. User has 12 at lvl 45 (24 near endgame). So set 1's total budget = your normal points, nothing more. Weapon set points only let set 2 differ from set 1. **Every plan here that treats weapon set points as free extras (P1 "main 108 + 30 per set", the 12-point plan below) overcounts.** Redux's "24 per set" is the same mistake.
 
