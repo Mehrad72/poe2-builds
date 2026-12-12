@@ -335,3 +335,8 @@ Fix: **Echoing Strikes** (Redux text: Spell, CD 9.00 s at L20, "Consume all Fren
 - Skip Viridi's Will: only the skill that consumed the charge gains the lightning (= Echoing Strikes itself).
 Redux note: the MCP tools have no weapon-set allocation (alloc_node is main tree only); specs 2/3 show weapon set nodes as main nodes.
 **Update (user in-game report, 2026-12-12): Echoing Strikes tested — "sucks". Dropped. Eviscerate "getting better".** → Frenzy spender on bosses = Eviscerate. Loop: Rending Dash (3 Frenzy) → Eviscerate → Charged Slash until Dash is back (~2.9 s with CDR II; Second Wind stores 2 Dashes). Spending every ~3 s keeps The Frenzied Bear on 100% (25% increased damage for every skill, Arcs included). Eviscerate Strikes inside the Conduit radius also trigger Arcs (Lightning Strikes) but use up Conduit hits (10; 20 with Deadly Current) — recast Conduit more often.
+**Correction (user, 2026-12-12): Rending Dash only gives Frenzy on kills** (Redux text: "Each enemy killed by this dash grants a Frenzy Charge"). No Frenzy from Dash on a boss. Boss Frenzy sources (Redux text):
+- **Sniper's Mark**: CD 6 s, mark lasts 8 s, next Critical Hit activates it → Unique grants 3 Frenzy. Crit chance 5% (Redux, Arc) → with Slash + Arc hits a crit lands within a few seconds `estimate`.
+- **Combat Frenzy**: Frenzy on Freeze/Electrocute/Pin, max once per 7.1 s (The Storm Lord makes lightning build Electrocute).
+Boss loop: Sniper's Mark → crit → 3 Frenzy → Eviscerate → Slash; recast Mark on cooldown. ~1 Eviscerate per 6 s keeps Frenzied Bear (8 s) on.
+Gem change: Sniper's Mark Charge Profusion I → **Cooldown Recovery II** (6 s → ~4.3 s; Profusion does nothing on a Unique, 3 = max Frenzy). Rending Dash keeps CDR II for clear (kills → Frenzy).
