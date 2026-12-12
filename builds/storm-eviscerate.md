@@ -35,6 +35,7 @@ Why throw from set 2: Conduit "Cannot Attack with thrown weapon until recalled" 
 | Close Combat II (I early) | I: 20% more Attack Damage within 1 m, down to 0 at 3.5 m | Eviscerate teleports to the target → always close. GGG rec. |
 | Heightened Charges | 25% chance benefits of consuming Charges are doubled | Doubled = 6 Strikes from 1 Frenzy. GGG rec. |
 | Perpetual Charge | 25% chance to not remove Charges but still count as consumed | Free re-cast. GGG rec. |
+| **Heavy Swing** (tier 4, ilvl 45) | 35% more Melee Physical Damage, 10% less Attack Speed (poe2db) | GGG rec for Eviscerate. Beats Brutality II on both user swords: pure phys Glyph Stinger ×1.35 vs ×1.30; Chimeric Beak ~×1.25 vs ~×1.16 (Brutality halves its fire + lightning). Speed loss nearly free: Eviscerate is Frenzy-gated, not speed-gated. With only 3 sockets: Heavy Swing + Heightened Charges + Brutality II (Glyph Stinger) or Close Combat (Beak). Close Combat is the weakest at ≤20%. |
 | Heft | 30% more max Phys Hit damage | Boss. GGG rec. Swap → **Dismember II** for maps (Flesh Chunks 168% on kill, +2/+3 chunks vs rare/unique). |
 Other GGG rec: Vampirism (Vampiric Boost every 6 s), Sharpened Blades (Honed Edge: +10% gained as phys per stack, max 3, on Dismember), Culling Strike, Rapid Attacks II.
 

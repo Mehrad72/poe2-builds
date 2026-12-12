@@ -233,7 +233,7 @@ const ladder=[
 document.getElementById('ladder').innerHTML=ladder.map((s,i)=>`<div class="step${i==4?' now':''}"><div class="lv">${s.lv}</div><div class="lvl">${s.lvl}</div><h3>${s.nm}</h3><p>${s.t}</p></div>`).join('');
 
 const skills=[
-  {c:S1,nm:'Eviscerate',meta:'Set 1 · boss + pack nuke · from level 41',sup:['Brutality II','Close Combat II','Heightened Charges','Perpetual Charge','Heft'],alt:['Dismember II (maps, swap for Heft)']},
+  {c:S1,nm:'Eviscerate',meta:'Set 1 · boss + pack nuke · from level 41',sup:['Heavy Swing','Heightened Charges','Brutality II','Close Combat II','Heft'],alt:['Dismember II (maps, swap for Heft)','3 sockets only: Heavy Swing + Heightened Charges + Brutality II (Glyph Stinger) or Close Combat (Chimeric Beak)']},
   {c:S1,nm:"Sniper's Mark",meta:'Boss Frenzy · crit pops it: 1 / 2 / 3 Frenzy (normal-magic / rare / unique)',sup:['Charge Profusion I','Prolonged Duration I','Efficiency I']},
   {c:S1,nm:'Rending Dash',meta:'Set 1 · kill = 1 / 2 / 3 Frenzy, cull, keeps Ready Stance',sup:['Charge Profusion II','Second Wind','Cooldown Recovery II','Close Combat I','Dismember I']},
   {c:S1,nm:'Bloodied Blade',meta:'Before Lab 2 only · Ready Stance key · eats a Frenzy, so hold it right after Eviscerate. Drop it after Lab 2.',sup:[]},
