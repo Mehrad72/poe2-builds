@@ -108,6 +108,21 @@ CD 8 s, empowers 1 attack per 10 enemy Power (max 50), empowered attacks Trigger
 
 User's swords (2026-12-11, user: "my swords are fine"): Chimeric Beak (Rippled Longsword) 47-99 phys, 8-12 fire, 1-39 lightning, 8% crit, 1.41 APS · Glyph Stinger (Ritual Sword) 50-95 phys, 8-12 fire, 2-20 lightning, 6.15% crit, 1.20 APS, 5.22% phys leeched as mana.
 
+## Single-target fix (2026-12-11, live char in Redux: lvl 45, Saw Blade 2H, 0 weapon set points spent)
+Tree is fine for Eviscerate: 155% inc 2H damage (9 × 10% + Overwhelm 25% + Singular Purpose 40%), 45% melee, ~47% attack. Only 30% lightning is Slash-only. Problem = few Strikes per use.
+Strike sum = 142% × (N + 0.05 × N(N−1)/2), N = Strikes (Eviscerate in-game text). Now N = 9 → 10.8.
+| Fix | Source | Effect |
+|---|---|---|
+| Fervour (+1 max Frenzy), 18 weapon set 1 pts | Redux node_path_cost | N 9 → 12: 15.3 / 10.8 = **×1.42** |
+| Eviscerate 20% quality: +1 Strike per Frenzy | poe2db quality line "(0—1)", breakpoint `unverified` | N 12 → 16: 22 / 10.8 = **×2.04** (with Fervour) |
+| Heavy Swing over Close Combat | poe2db | ×1.35 / ×1.2 = ×1.125 |
+| The Frenzied Bear, +4 pts after Fervour (shares path) | Redux | +25% inc on ~257% pool = ×1.07 |
+| Exposed Wounds, 2 pts | Redux | armour break on ailing targets; Saw Blade rune +40% Fully Broken effect. `unverified` |
+Weapon set 1 (24 pts in Redux): Fervour 18 + Frenzied Bear 4 + Exposed Wounds 2 = 24.
+Total: Fervour + Heavy Swing + Bear ≈ ×1.71; with quality ≈ ×2.46. Needs a 4th Frenzy source: Sniper's Mark gives 3 on unique; Combat Frenzy / Charge Profusion must add the 4th (`unverified`).
+Supports (3 sockets, Saw Blade mostly phys): Heavy Swing + Brutality II (≈×1.26 here) + Heightened Charges. Drop Close Combat.
+Later: Viridi's Will / Solaris' Wrath / Lunaris' Despair (each "consumed a Frenzy → gain 15% as extra" element, 7-10 pts). Clash with Brutality's 50% less elemental.
+
 ## Gameplay loop
 **Boss, fixed 2026-12-11 (Eviscerate Strikes hit the Conduit, user in-game report):** Sniper's Mark → crit → 3 Frenzy → Eviscerate with **no Conduit out** → set 2, throw Conduit next to the boss → set 1, Charged Slash through it (projectiles = Arcs; after Lab 2 each Slash Strike in radius = Arc) → before the mark is back, set 2 + reuse Conduit to **recall** it (recall cooldown `unverified`) → repeat. Eviscerate loses its Arcs; the "Arcs during Eviscerate" hand-math row is dead unless the Conduit can sit outside the 6 m zone but still have you in its radius (`unverified`).
 **Old boss loop (dead):** set 2 → Conduit on the boss (2 Conduits with Deadly Current) → set 1 → Rending Dash (3 Frenzy on unique) → [Intimidate] → Eviscerate (9 Strikes, each Strike in the Conduit radius triggers Arc) → Charged Slash until Dash is back. Recast Conduit every 6 s or when hit 10 times.
