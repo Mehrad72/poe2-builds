@@ -269,3 +269,12 @@ Source: poe2db support pages, pulled 2026-12-12. Redux can't score Eviscerate / 
 | Herald of Thunder | keep EA II + Elemental Focus; Deadly Herald (30% more, +20 Spirit) if Spirit allows | |
 
 Avoid: Exploit Weakness (consumes Fully Broken Armour on the first Strike: kills the 25%/50% debuff for the other Strikes), Rapid Attacks on Eviscerate (Strike count, not speed, sets damage), Chain on boss skills (chains need other targets), Ancestral Call on Eviscerate (can't support skills with a usage condition: Eviscerate requires a Frenzy Charge, likely counts `unverified`), Overamplification (shocks reflect to you).
+
+### Support check vs live gems (Redux, 2026-12-12, char lvl 54; enemy = Redux "Pinnacle" preset: 50% ele res, 8063 armour)
+Redux now has 1.0 skills, but marks as "not calculated": Eviscerate's Strikes/Frenzy, Brutality II, Prolonged Electrocution's 25% duration, Dismember. Heightened Charges scores 0 there (doesn't model Strikes) → Eviscerate ranked by hand.
+- **Eviscerate** (Heightened Charges, Heavy Swing, Brutality II): keep. Next if a 4th socket: Close Combat I (×1.2 if in range) or Chaos Attunement (20% gained as chaos; Brutality II only cuts elemental).
+- **Conduit / Arc** (Elemental Penetration, Chain I, Prolonged Electrocution): Pen = **×1.60** in Redux (50% → 20% res). Chain I = **0** on a single target. → swap Chain I for **Elemental Armament II** (+25%, Redux +239 on 954). Prolonged Electrocution: Jolt not scored by Redux; test vs Lightning Attunement (+24%).
+- **Charged Slash** (Innervate, EA II, Rapid Attacks II): Rapid Attacks II = ×1.2 (Redux). Innervate scores 0 (conditional). → swap Innervate for **Elemental Penetration** (Redux +278 on 509 = ×1.55 vs 50% res).
+- **Rending Dash** (Dismember I, Second Wind I, CDR I): Second Wind I adds 0 average uses (twice the uses, 50% less recovery). → swap Second Wind I for anything; CDR I → **CDR II** (40%).
+- **Herald** (EA II, Elemental Focus): Elemental Focus = "cannot inflict Elemental Ailments". Swap for Lightning Attunement (same size gain, keeps ailments).
+- **Sand Scour**: consumes a Frenzy Charge if one is there → steals Eviscerate Strikes. Don't use it before Eviscerate on bosses.
