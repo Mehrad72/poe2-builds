@@ -298,3 +298,28 @@ In game: spend each point on the SAME node in set 1 and set 2 (covers Arcs which
 3. Elemental Attack Damage 8697, 64140.
 4. Attack Damage 59915, 13081.
 Redux Arc CombinedDPS: 1320 → **2117 (+60%)** at lvl 54 (Flash Storm path alone +37%).
+
+## Path to maps (2026-12-12, from lvl 54)
+Redux specs: 1 = tuned main tree (69) · 2 = + 12 weapon set points · 3 = **MAP TARGET ~lvl 72** (95 pts total, main + weapon set). Level reset to 54 after building them.
+Spec 3 adds, in order (after spec 2):
+1. **Brinerot Ferocity** 9535 (4 pts): 4% attack speed, +8% lightning res, 30% of armour vs lightning.
+2. **Mutewind Agility** 50239 (+2 pts, shares path): 3% move speed, +8% cold res, 30% of armour vs cold.
+3. **Lightning Rod** 44566 (5 pts): 30% chance lightning hits are Lucky (Redux +10% Arc).
+4. Saqawal's Talon 62237 back (+5% cold, 25% armour/evasion), Attack Damage 19223, Colossal Weapon 47363.
+Redux at lvl 72: Arc 2487 CombinedDPS, EHP 2144 (vs 1843 for spec 2 at same lvl). Res after tree: cold +1, lightning −15 → still gear-gated for maps.
+
+### Ascendancy (4 left)
+- **Lab 3: Deadly Current + Passive Points.** Deadly Current: "Brinerot Arc Chains an additional time. Conduit of the Stormy Seas creates two Conduits" (notes/master-at-arms-nodes.md). Boss damage = Arcs (53k test) → 2 Conduits = 2× Arc cooldowns (0.15 s each) and 20 Conduit hits instead of 10. Biggest jump left. `unverified: both Conduits fire Arcs from one Slash`. Passive Points = +1 passive point and halfway to Manifold.
+- **Lab 4: Manifold Master + Tsoatha's Blessing.** Manifold = free mastery per set (set 1 Ruin: Strikes Splash; set 2 Bombardment: +50% Projectile chain chance — `unverified` whether masteries need the matching weapon). Tsoatha = 30% of thrown weapon's lightning added to attacks (Grim Bane: 4-72 lightning → ~1-22 added).
+- Skip Formative Years: Blackguard needs Slams, Pit Fighter leeches from phys only, Slumborn needs Heavy Stun.
+
+### Mace in set 3: no (for now)
+- Break → Eviscerate tested 35k vs 53k Slash + Conduit (user, 2026-12-11/12), before today's +38% Arc tune, +60% weapon set plan and Deadly Current.
+- Fully Broken / Sundered only raise Physical damage taken; boss damage is lightning.
+- Re-test only if Eviscerate becomes the boss skill again.
+
+### Gems on the way
+- lvl 55 (support tier 5): Close Combat II (30% more within 1 m) → Eviscerate.
+- 4th support socket: Conduit + Lightning Attunement (Redux +24.5% Arc at lvl 65), Charged Slash + Lightning Attunement (+29.5%). Skip Ambrosia (eats 35% of mana flask charges per use) and Elemental Focus (no ailments → breaks The Storm Lord loop).
+- Level skill gems with uncut gems as tiers unlock (Charged Slash 12, Eviscerate 13, Rending Dash 12, Herald 11).
+- More Spirit later (Redux expects 100 by end of campaign) → Deadly Herald on Herald of Thunder (+20 Spirit, 30% more).
