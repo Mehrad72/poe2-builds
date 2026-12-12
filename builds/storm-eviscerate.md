@@ -118,7 +118,12 @@ Strike sum = 142% × (N + 0.05 × N(N−1)/2), N = Strikes (Eviscerate in-game t
 | Heavy Swing over Close Combat | poe2db | ×1.35 / ×1.2 = ×1.125 |
 | The Frenzied Bear, +4 pts after Fervour (shares path) | Redux | +25% inc on ~257% pool = ×1.07 |
 | Exposed Wounds, 2 pts | Redux | armour break on ailing targets; Saw Blade rune +40% Fully Broken effect. `unverified` |
-Weapon set 1 (24 pts in Redux): Fervour 18 + Frenzied Bear 4 + Exposed Wounds 2 = 24.
+Weapon set 1 (24 pts in Redux): Fervour 18 + Frenzied Bear 4 + Exposed Wounds 2 = 24. **Dead: user has 12 weapon set points at lvl 45, not 24 (Redux wrong; user, 2026-12-11).**
+**12-point version (current pick):** three "Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra <element>" notables, all on one trunk (Redux node_path_cost paths):
+- Trunk 16484 → 18923 → 24922 → 34201 (4) in the main tree with the 4 unspent main points (Redux shows 56/60; confirm in game).
+- Weapon set 1: 20952, 23209, Lunaris' Despair 53835 (cold) = 3 · 23162, 38463, Solaris' Wrath 29530 (fire) = 3 · 37973, 49778, 47939, Viridi's Will 24344 (lightning) = 4 · Exposed Wounds 43383 + 37450 = 2 → 12.
+- Hand math (Saw Blade avg 130 phys + 10 lightning = 140): +45% of 140 = 63 elemental → 203. Drop Brutality (it halves those 63): Heavy Swing + Heightened Charges + Close Combat. Phys 130 × 1.35 + 10 + 63 = 248 vs now (Brutality: 130 + 42 + 5 = 177) → **×1.40**, before Viridi's lightning gets the 30% lightning nodes. Viridi lightning also feeds The Storm Lord → Electrocute → Combat Frenzy.
+- Plus 20% quality (12 Strikes) ×1.42 → ~×2.0. Gem lvl 12 at char 46: ×1.07.
 Total: Fervour + Heavy Swing + Bear ≈ ×1.71; with quality ≈ ×2.46. Needs a 4th Frenzy source: Sniper's Mark gives 3 on unique; Combat Frenzy / Charge Profusion must add the 4th (`unverified`).
 Supports (3 sockets, Saw Blade mostly phys): Heavy Swing + Brutality II (≈×1.26 here) + Heightened Charges. Drop Close Combat.
 Later: Viridi's Will / Solaris' Wrath / Lunaris' Despair (each "consumed a Frenzy → gain 15% as extra" element, 7-10 pts). Clash with Brutality's 50% less elemental.
