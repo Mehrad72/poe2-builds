@@ -30,7 +30,7 @@ Primal Strikes never shocks by itself (`build-theories-v2.md` §1, poe2db). So w
 - Unchanged: Herald of Thunder, Sniper's Mark, Rending Dash, Shock and Awe, Parry.
 - Off: Charged Slash, Sand Scour.
 
-Open question: can the same support gem (Lightning Attunement, Elemental Armament II) sit in several skills? Redux gives no warning. `unverified`.
+Open question (closed 2026-12-13): the same support gem can sit in several skills: the account sync shows Elemental Armament II in 4 skills. See `live-slash-conduit-l77.md`.
 
 ## Tree (Redux spec 5 "STAG tree L72 (95 pts)")
 Copy of spec 3 "MAP TARGET ~lvl 72", with these changes:
