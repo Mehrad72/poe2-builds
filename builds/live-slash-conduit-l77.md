@@ -1,5 +1,6 @@
 # Live build — Charged Slash + Conduit (level 77 review)
 Status: viable (live character, synced from account into Redux 2026-12-13)
+**WARNING (user, 2026-12-13): the weapon set roles and the thrown weapon below are my guesses, and the user says they are wrong. Every per-set number and recommendation here is suspect until redone with the real layout.**
 Core loop: set 2 (Carrion Razor) Charged Slash on bosses + Buried Blades; Lightning Strikes fires a Brinerot Arc on each Strike near the Conduit.
 Ascendancy (6/8 used): Attack Speed → Lessons in War (Brinerot) → Lightning Strikes, Tsoatha's Blessing; Passive Points → Manifold Master. 2 points open.
 Weapon sets / masteries: set 1 Golem Edge (maps, Ruin) / set 2 Carrion Razor (bosses, Malice) / set 3 daggers + Shroud (move, Pinpoint)
